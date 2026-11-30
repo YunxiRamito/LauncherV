@@ -16,14 +16,26 @@ internal sealed class LauncherText
 
     internal LauncherText(CultureInfo culture)
     {
-        Language = culture.Name.StartsWith("zh-Hant", StringComparison.OrdinalIgnoreCase) ||
-                   culture.Name is "zh-TW" or "zh-HK" or "zh-MO" ? "zh-Hant" : culture.TwoLetterISOLanguageName switch
-        {
-            "en" => "en",
-            "ja" => "ja",
-            _ => "zh-CN"
-        };
+        Language = ResolveLanguage(culture);
     }
+
+    internal LauncherText(string? languageOverride, CultureInfo fallbackCulture)
+    {
+        Language = languageOverride is "zh-CN" or "zh-Hant" or "en" or "ja"
+            ? languageOverride
+            : ResolveLanguage(fallbackCulture);
+    }
+
+    internal static string ResolveLanguage(CultureInfo culture) =>
+        culture.Name.StartsWith("zh-Hant", StringComparison.OrdinalIgnoreCase) ||
+        culture.Name is "zh-TW" or "zh-HK" or "zh-MO"
+            ? "zh-Hant"
+            : culture.TwoLetterISOLanguageName switch
+            {
+                "en" => "en",
+                "ja" => "ja",
+                _ => "zh-CN"
+            };
 
     internal string Get(string key) => TranslateChinese(_strings.GetValueOrDefault(Language)?.GetValueOrDefault(key) ??
                                                         _strings["zh-CN"].GetValueOrDefault(key) ?? key);

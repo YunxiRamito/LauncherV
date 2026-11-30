@@ -1,0 +1,194 @@
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Global semantic color brushes (single source of truth; updated live in-place by ThemeService) -->
+    <SolidColorBrush x:Key="AppCanvasBrush" Color="#FF0E111A" />
+    <SolidColorBrush x:Key="AppNavRailBrush" Color="#FF131724" />
+    <SolidColorBrush x:Key="AppTitleBarBrush" Color="#FF111521" />
+    <SolidColorBrush x:Key="AppSurfaceBrush" Color="#FF181D2D" />
+    <SolidColorBrush x:Key="AppSurfaceElevatedBrush" Color="#FF21273C" />
+    <SolidColorBrush x:Key="AppSurfaceTranslucentBrush" Color="#D9181D2D" />
+    <SolidColorBrush x:Key="AppLineBrush" Color="#FF2A324B" />
+
+    <SolidColorBrush x:Key="AppTextPrimaryBrush" Color="#FFF3F5FB" />
+    <SolidColorBrush x:Key="AppTextSecondaryBrush" Color="#FF96A1BE" />
+
+    <SolidColorBrush x:Key="AppAccentBrush" Color="#FFFF5C8D" />
+    <SolidColorBrush x:Key="AppAccentHoverBrush" Color="#FFFF76A0" />
+    <SolidColorBrush x:Key="AppAccentPressedBrush" Color="#FFD64372" />
+    <SolidColorBrush x:Key="AppAccentSecondaryBrush" Color="#FF38BDF8" />
+    <SolidColorBrush x:Key="AppOnAccentBrush" Color="#FF140812" />
+    <SolidColorBrush x:Key="AppAccentStrongBrush" Color="#FFFF7AA3" />
+    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#FF2F1D2C" />
+    <SolidColorBrush x:Key="AppOnAccentSoftBrush" Color="#FFFF9EBC" />
+
+    <SolidColorBrush x:Key="AppOnlineBrush" Color="#FF34D399" />
+    <SolidColorBrush x:Key="AppWarningBrush" Color="#FFFBBF24" />
+    <SolidColorBrush x:Key="AppFocusBrush" Color="#FFFF7AA3" />
+    <SolidColorBrush x:Key="AppFocusHaloBrush" Color="#FF0E111A" />
+    <SolidColorBrush x:Key="AppWatermarkBrush" Color="#0FFFFFFF" />
+
+    <!-- Radii tokens -->
+    <CornerRadius x:Key="AppCardRadius">12</CornerRadius>
+    <CornerRadius x:Key="AppControlRadius">8</CornerRadius>
+    <CornerRadius x:Key="AppPillRadius">6</CornerRadius>
+
+    <!-- Ensure Pages & Frames never paint an opaque ApplicationPageBackgroundThemeBrush over Mica/Acrylic -->
+    <Style TargetType="Page">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <Style TargetType="Frame">
+        <Setter Property="Background" Value="Transparent" />
+    </Style>
+
+    <!-- Page & Section Typography -->
+    <Style x:Key="PageTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="26" />
+        <Setter Property="FontWeight" Value="Bold" />
+        <Setter Property="Foreground" Value="{StaticResource AppTextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="PageSubtitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="13" />
+        <Setter Property="Foreground" Value="{StaticResource AppTextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="SectionHeadingTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="15" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource AppTextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="CardTitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="Foreground" Value="{StaticResource AppTextPrimaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <Style x:Key="CardSubtitleTextStyle" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Foreground" Value="{StaticResource AppTextSecondaryBrush}" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+
+    <!-- Surface Cards -->
+    <Style x:Key="SurfaceCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AppSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppLineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="12" />
+        <Setter Property="Padding" Value="18,15" />
+    </Style>
+
+    <Style x:Key="CompactCardStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AppSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppLineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="15,12" />
+    </Style>
+
+    <Style x:Key="SoftBannerStyle" TargetType="Border">
+        <Setter Property="Background" Value="{StaticResource AppAccentSoftBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppLineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Padding" Value="14,11" />
+    </Style>
+
+    <!-- Buttons -->
+    <Style x:Key="PrimaryActionButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AppAccentBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource AppOnAccentBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppAccentBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="9" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="Padding" Value="18,8" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource AppFocusBrush}" />
+        <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource AppFocusHaloBrush}" />
+    </Style>
+
+    <Style x:Key="SoftActionButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AppAccentSoftBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource AppOnAccentSoftBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="13,6" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource AppFocusBrush}" />
+        <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource AppFocusHaloBrush}" />
+    </Style>
+
+    <Style x:Key="SubtleOutlineButtonStyle" TargetType="Button">
+        <Setter Property="Background" Value="{StaticResource AppSurfaceElevatedBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource AppTextPrimaryBrush}" />
+        <Setter Property="BorderBrush" Value="{StaticResource AppLineBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="Padding" Value="12,6" />
+        <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource AppFocusBrush}" />
+        <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource AppFocusHaloBrush}" />
+    </Style>
+
+    <Style x:Key="IconSquareButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="36" />
+        <Setter Property="Height" Value="36" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Background" Value="{StaticResource AppAccentSoftBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource AppOnAccentSoftBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource AppFocusBrush}" />
+        <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource AppFocusHaloBrush}" />
+    </Style>
+
+    <!-- Navigation Rail Item Button -->
+    <Style x:Key="NavRailButtonStyle" TargetType="Button">
+        <Setter Property="Width" Value="64" />
+        <Setter Property="Height" Value="52" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="10" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource AppTextSecondaryBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Center" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+    </Style>
+
+    <!-- Settings Sub-Navigation Button -->
+    <Style x:Key="SettingsNavButtonStyle" TargetType="Button">
+        <Setter Property="Height" Value="44" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{StaticResource AppTextSecondaryBrush}" />
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="UseSystemFocusVisuals" Value="False" />
+    </Style>
+
+    <!-- ComboBox / Input defaults -->
+    <Style x:Key="LauncherComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="CornerRadius" Value="8" />
+        <Setter Property="FocusVisualPrimaryBrush" Value="{StaticResource AppFocusBrush}" />
+        <Setter Property="FocusVisualSecondaryBrush" Value="{StaticResource AppFocusHaloBrush}" />
+    </Style>
+</ResourceDictionary>

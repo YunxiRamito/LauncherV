@@ -1,0 +1,287 @@
+<Page
+    x:Class="LauncherVI.Views.Settings.AppearanceSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent"
+    NavigationCacheMode="Disabled">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalScrollMode="Enabled" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" IsTabStop="False">
+        <StackPanel x:Name="PageRoot" HorizontalAlignment="Stretch" Padding="24,18,24,24" Spacing="14" XYFocusKeyboardNavigation="Enabled">
+            <TextBlock x:Name="PageHeading" Style="{StaticResource PageTitleTextStyle}" />
+
+            <!-- Live Palette Swatch Preview Card -->
+            <Border Style="{StaticResource SurfaceCardStyle}">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="3">
+                        <TextBlock x:Name="PalettePreviewTitle" Style="{StaticResource CardTitleTextStyle}" />
+                        <TextBlock x:Name="PalettePreviewSubtitle" Style="{StaticResource CardSubtitleTextStyle}" />
+                    </StackPanel>
+                    <StackPanel Orientation="Horizontal" Spacing="10">
+                        <Border x:Name="CanvasSwatch" Width="42" Height="28" CornerRadius="7" Background="{StaticResource AppCanvasBrush}" BorderBrush="{StaticResource AppLineBrush}" BorderThickness="1" />
+                        <Border Width="42" Height="28" CornerRadius="7" Background="{StaticResource AppSurfaceElevatedBrush}" BorderBrush="{StaticResource AppLineBrush}" BorderThickness="1" />
+                        <Border Width="42" Height="28" CornerRadius="7" Background="{StaticResource AppAccentBrush}" />
+                        <Border Width="42" Height="28" CornerRadius="7" Background="{StaticResource AppAccentSecondaryBrush}" />
+                        <Border Width="42" Height="28" CornerRadius="7" Background="{StaticResource AppOnlineBrush}" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Theme -->
+            <Border Style="{StaticResource CompactCardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="168" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="ThemeLabel" Style="{StaticResource CardTitleTextStyle}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="ThemeComboBox" Grid.Column="1" Style="{StaticResource LauncherComboBoxStyle}" SelectionChanged="SettingCombo_SelectionChanged">
+                        <ComboBoxItem Tag="Dark" />
+                        <ComboBoxItem Tag="Light" />
+                        <ComboBoxItem Tag="System" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <!-- Window Material -->
+            <Border Style="{StaticResource CompactCardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="168" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="MaterialLabel" Style="{StaticResource CardTitleTextStyle}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="MaterialComboBox" Grid.Column="1" Style="{StaticResource LauncherComboBoxStyle}" SelectionChanged="SettingCombo_SelectionChanged">
+                        <ComboBoxItem Tag="Mica" />
+                        <ComboBoxItem Tag="MicaAlt" />
+                        <ComboBoxItem Tag="AcrylicThin" />
+                        <ComboBoxItem Tag="AcrylicBase" />
+                        <ComboBoxItem Tag="Solid" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <!-- Window Corner Style -->
+            <Border Style="{StaticResource CompactCardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="168" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="WindowStyleLabel" Style="{StaticResource CardTitleTextStyle}" VerticalAlignment="Center" />
+                    <ComboBox x:Name="WindowStyleComboBox" Grid.Column="1" Style="{StaticResource LauncherComboBoxStyle}" SelectionChanged="SettingCombo_SelectionChanged">
+                        <ComboBoxItem Tag="Windows11" Content="Windows 11" />
+                        <ComboBoxItem Tag="Windows10" Content="Windows 10" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <!-- Interface Density -->
+            <Border Style="{StaticResource CompactCardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="168" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="3" VerticalAlignment="Center">
+                        <TextBlock x:Name="DensityLabel" Style="{StaticResource CardTitleTextStyle}" />
+                        <TextBlock x:Name="DensityHint" Style="{StaticResource CardSubtitleTextStyle}" />
+                    </StackPanel>
+                    <ComboBox x:Name="DensityComboBox" Grid.Column="1" Style="{StaticResource LauncherComboBoxStyle}" SelectionChanged="SettingCombo_SelectionChanged">
+                        <ComboBoxItem Tag="Compact" />
+                        <ComboBoxItem Tag="Standard" />
+                        <ComboBoxItem Tag="Comfortable" />
+                    </ComboBox>
+                </Grid>
+            </Border>
+
+            <!-- Account Danmaku Style Readout -->
+            <Border Style="{StaticResource CompactCardStyle}">
+                <Grid ColumnSpacing="16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="168" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="AccountStyleLabel" Style="{StaticResource CardTitleTextStyle}" VerticalAlignment="Center" />
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                        <Ellipse
+                            x:Name="AccountStyleSwatch"
+                            Width="16"
+                            Height="16"
+                            Stroke="{StaticResource AppLineBrush}"
+                            StrokeThickness="1"
+                            VerticalAlignment="Center" />
+                        <StackPanel Spacing="1">
+                            <TextBlock x:Name="AccountStyleValue" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource AppTextPrimaryBrush}" />
+                            <TextBlock x:Name="LimitedStyleLabel" FontSize="11" Foreground="{StaticResource AppAccentStrongBrush}" Visibility="Collapsed" />
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- PR #4 Theme Packs & Layered Playback Section -->
+            <StackPanel Spacing="4" Margin="0,8,0,0">
+                <TextBlock x:Name="ThemePacksHeading" Style="{StaticResource SectionHeadingTextStyle}" />
+                <TextBlock x:Name="ThemePacksDescription" Style="{StaticResource CardSubtitleTextStyle}" />
+            </StackPanel>
+
+            <Border Style="{StaticResource SurfaceCardStyle}">
+                <StackPanel Spacing="14">
+                    <!-- Active Pack Selector -->
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="188" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                            <TextBlock x:Name="ThemePackLabel" Style="{StaticResource CardTitleTextStyle}" />
+                            <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                <Ellipse
+                                    x:Name="ThemePackColorSwatch"
+                                    Width="12"
+                                    Height="12"
+                                    Stroke="{StaticResource AppLineBrush}"
+                                    StrokeThickness="1"
+                                    VerticalAlignment="Center"
+                                    Visibility="Collapsed" />
+                                <TextBlock
+                                    x:Name="ThemePackColorValue"
+                                    Style="{StaticResource CardSubtitleTextStyle}"
+                                    Visibility="Collapsed" />
+                            </StackPanel>
+                        </StackPanel>
+                        <ComboBox
+                            x:Name="ActiveThemePackComboBox"
+                            Grid.Column="1"
+                            Style="{StaticResource LauncherComboBoxStyle}"
+                            SelectionChanged="ActiveThemePackComboBox_SelectionChanged"
+                            AutomationProperties.AutomationId="ActiveThemePackComboBox" />
+                    </Grid>
+
+                    <!-- Install / Remove Actions -->
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Button
+                            x:Name="ThemePackInstallButton"
+                            Style="{StaticResource SoftActionButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            Click="ThemePackInstallButton_Click"
+                            AutomationProperties.AutomationId="ThemePackInstallButton" />
+                        <Button
+                            x:Name="ThemePackRemoveButton"
+                            Grid.Column="1"
+                            Style="{StaticResource SubtleOutlineButtonStyle}"
+                            Click="ThemePackRemoveButton_Click"
+                            AutomationProperties.AutomationId="ThemePackRemoveButton" />
+                    </Grid>
+
+                    <Border Height="1" Background="{StaticResource AppLineBrush}" />
+
+                    <!-- Theme Feature Group Toggles -->
+                    <TextBlock x:Name="ThemeGroupsLabel" Style="{StaticResource CardTitleTextStyle}" />
+
+                    <ToggleSwitch
+                        x:Name="ThemeIntroToggle"
+                        Toggled="ThemeIntroToggle_Toggled"
+                        AutomationProperties.AutomationId="ThemeIntroToggle" />
+
+                    <ToggleSwitch
+                        x:Name="ThemeColorOverrideToggle"
+                        Toggled="ThemeColorOverrideToggle_Toggled"
+                        AutomationProperties.AutomationId="ThemeColorOverrideToggle" />
+
+                    <ToggleSwitch
+                        x:Name="ThemeLoadingToggle"
+                        Toggled="ThemeLoadingToggle_Toggled"
+                        AutomationProperties.AutomationId="ThemeLoadingToggle" />
+
+                    <!-- Preview Buttons -->
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button
+                            x:Name="ThemePackPreviewIntroButton"
+                            Style="{StaticResource SubtleOutlineButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            Click="ThemePackPreviewIntroButton_Click"
+                            AutomationProperties.AutomationId="ThemePackPreviewIntroButton" />
+                        <Button
+                            x:Name="ThemePackPreviewLoadingButton"
+                            Grid.Column="1"
+                            Style="{StaticResource SubtleOutlineButtonStyle}"
+                            HorizontalAlignment="Stretch"
+                            Click="ThemePackPreviewLoadingButton_Click"
+                            AutomationProperties.AutomationId="ThemePackPreviewLoadingButton" />
+                    </Grid>
+
+                    <Border Height="1" Background="{StaticResource AppLineBrush}" />
+
+                    <!-- Key Sound Profile -->
+                    <Grid ColumnSpacing="16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="188" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                            <TextBlock x:Name="ThemeKeySoundLabel" Style="{StaticResource CardTitleTextStyle}" />
+                            <TextBlock x:Name="ThemeSoundDescription" Style="{StaticResource CardSubtitleTextStyle}" />
+                        </StackPanel>
+                        <ComboBox
+                            x:Name="ThemeKeySoundComboBox"
+                            Grid.Column="1"
+                            Style="{StaticResource LauncherComboBoxStyle}"
+                            SelectionChanged="ThemeKeySoundComboBox_SelectionChanged"
+                            AutomationProperties.AutomationId="ThemeKeySoundComboBox" />
+                    </Grid>
+
+                    <!-- Loading Status Bar Scale Slider -->
+                    <StackPanel Spacing="6">
+                        <Grid ColumnSpacing="12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <TextBlock x:Name="ThemeStatusBarScaleLabel" Style="{StaticResource CardTitleTextStyle}" VerticalAlignment="Center" />
+                            <TextBlock
+                                x:Name="ThemeStatusBarScaleValue"
+                                Grid.Column="1"
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource AppAccentStrongBrush}"
+                                VerticalAlignment="Center" />
+                        </Grid>
+                        <Slider
+                            x:Name="ThemeStatusBarScaleSlider"
+                            Minimum="75"
+                            Maximum="140"
+                            StepFrequency="5"
+                            TickFrequency="5"
+                            SnapsTo="StepValues"
+                            ValueChanged="ThemeStatusBarScaleSlider_ValueChanged"
+                            AutomationProperties.AutomationId="ThemeStatusBarScaleSlider" />
+                    </StackPanel>
+
+                    <TextBlock
+                        x:Name="ThemePackStatus"
+                        FontSize="12"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource AppAccentStrongBrush}"
+                        TextWrapping="Wrap"
+                        Visibility="Collapsed"
+                        AutomationProperties.AutomationId="ThemePackStatus" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock
+                x:Name="SaveStatusText"
+                FontSize="12"
+                FontWeight="SemiBold"
+                Foreground="{StaticResource AppWarningBrush}"
+                TextWrapping="Wrap"
+                Visibility="Collapsed" />
+        </StackPanel>
+    </ScrollViewer>
+</Page>

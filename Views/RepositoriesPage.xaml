@@ -1,0 +1,315 @@
+<Page
+    x:Class="LauncherVI.Views.RepositoriesPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:services="using:LauncherVI.Services"
+    Background="Transparent"
+    NavigationCacheMode="Disabled">
+    <ScrollViewer
+        VerticalScrollBarVisibility="Auto"
+        VerticalScrollMode="Enabled"
+        HorizontalScrollBarVisibility="Disabled"
+        HorizontalScrollMode="Disabled"
+        IsTabStop="False">
+        <StackPanel
+            x:Name="PageRoot"
+            MaxWidth="960"
+            HorizontalAlignment="Stretch"
+            Padding="28,22,28,28"
+            Spacing="16"
+            XYFocusKeyboardNavigation="Enabled">
+
+            <!-- Page Header -->
+            <StackPanel Spacing="4">
+                <TextBlock x:Name="PageHeading" Style="{StaticResource PageTitleTextStyle}" />
+                <TextBlock x:Name="PageSubtitle" Style="{StaticResource PageSubtitleTextStyle}" />
+            </StackPanel>
+
+            <!-- Preview Mode Disclosure Banner -->
+            <Border Style="{StaticResource SoftBannerStyle}">
+                <Grid ColumnSpacing="12">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="22" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <FontIcon
+                        Glyph="&#xE946;"
+                        FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                        FontSize="16"
+                        Foreground="{StaticResource AppOnAccentSoftBrush}"
+                        VerticalAlignment="Top"
+                        Margin="0,2,0,0" />
+                    <StackPanel Grid.Column="1" Spacing="2">
+                        <TextBlock
+                            x:Name="DemoBannerTitle"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource AppOnAccentSoftBrush}"
+                            TextWrapping="Wrap" />
+                        <TextBlock
+                            x:Name="DemoBannerBody"
+                            FontSize="12"
+                            Foreground="{StaticResource AppOnAccentSoftBrush}"
+                            Opacity="0.88"
+                            TextWrapping="Wrap" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Action Notice Toast Banner -->
+            <Border
+                x:Name="ActionNoticeBanner"
+                Style="{StaticResource SoftBannerStyle}"
+                Visibility="Collapsed"
+                AutomationProperties.LiveSetting="Polite">
+                <TextBlock
+                    x:Name="ActionNoticeText"
+                    FontSize="12"
+                    FontWeight="SemiBold"
+                    Foreground="{StaticResource AppOnAccentSoftBrush}"
+                    TextWrapping="Wrap" />
+            </Border>
+
+            <!-- Active Memory Demo Progress Card -->
+            <Border
+                x:Name="DemoProgressCard"
+                Style="{StaticResource SurfaceCardStyle}"
+                Visibility="Collapsed"
+                AutomationProperties.LiveSetting="Polite">
+                <StackPanel Spacing="10">
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3">
+                            <TextBlock x:Name="DemoProgressTitle" Style="{StaticResource CardTitleTextStyle}" />
+                            <TextBlock x:Name="DemoProgressStep" Style="{StaticResource CardSubtitleTextStyle}" />
+                        </StackPanel>
+                        <TextBlock
+                            x:Name="DemoProgressPercent"
+                            Grid.Column="1"
+                            FontSize="16"
+                            FontWeight="Bold"
+                            Foreground="{StaticResource AppAccentStrongBrush}"
+                            VerticalAlignment="Center" />
+                    </Grid>
+                    <ProgressBar
+                        x:Name="DemoProgressBar"
+                        Minimum="0"
+                        Maximum="100"
+                        Height="6"
+                        Foreground="{StaticResource AppAccentBrush}" />
+                    <Button
+                        x:Name="DemoCancelButton"
+                        HorizontalAlignment="Right"
+                        Style="{StaticResource SubtleOutlineButtonStyle}"
+                        Click="DemoCancel_Click"
+                        Visibility="Collapsed"
+                        AutomationProperties.AutomationId="StopRepositoryDemo">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <FontIcon Glyph="&#xE711;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" />
+                            <TextBlock x:Name="DemoCancelLabel" FontSize="12" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Border>
+
+            <!-- Local Repositories Section -->
+            <Grid ColumnSpacing="14" RowSpacing="12" x:Name="LocalCardsGrid">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <Border x:Name="LocalSummaryCard" Grid.Row="0" Grid.Column="0" Style="{StaticResource SurfaceCardStyle}">
+                    <Grid ColumnSpacing="12" RowSpacing="8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="36" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <Border
+                            Grid.RowSpan="2"
+                            Width="36"
+                            Height="36"
+                            VerticalAlignment="Top"
+                            CornerRadius="9"
+                            Background="{StaticResource AppAccentSoftBrush}">
+                            <FontIcon
+                                Glyph="&#xE8B7;"
+                                FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                FontSize="16"
+                                Foreground="{StaticResource AppOnAccentSoftBrush}" />
+                        </Border>
+                        <TextBlock x:Name="LocalHeading" Grid.Column="1" Style="{StaticResource CardTitleTextStyle}" VerticalAlignment="Center" />
+                        <Border
+                            Grid.Column="2"
+                            Padding="8,3"
+                            CornerRadius="6"
+                            VerticalAlignment="Center"
+                            Background="{StaticResource AppAccentSoftBrush}">
+                            <TextBlock
+                                x:Name="LocalCountBadge"
+                                FontSize="11"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource AppOnAccentSoftBrush}" />
+                        </Border>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Spacing="3">
+                            <TextBlock x:Name="LocalEmptyTitle" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource AppTextSecondaryBrush}" TextWrapping="Wrap" />
+                            <TextBlock x:Name="LocalEmptyBody" Style="{StaticResource CardSubtitleTextStyle}" />
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <Border x:Name="LocalActionsCard" Grid.Row="0" Grid.Column="1" Style="{StaticResource SurfaceCardStyle}">
+                    <Grid ColumnSpacing="10" RowSpacing="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="Auto" />
+                        </Grid.RowDefinitions>
+                        <StackPanel Spacing="3">
+                            <TextBlock x:Name="LocalActionsTitle" Style="{StaticResource CardTitleTextStyle}" />
+                            <TextBlock x:Name="LocalActionsBody" Style="{StaticResource CardSubtitleTextStyle}" />
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                            <Button
+                                x:Name="LocalUpdatePreviewButton"
+                                Style="{StaticResource SoftActionButtonStyle}"
+                                Click="LocalUpdatePreview_Click"
+                                AutomationProperties.AutomationId="LocalRepositoryUpdatePreviewButton" />
+                            <Button
+                                x:Name="LocalMorePreviewButton"
+                                Style="{StaticResource IconSquareButtonStyle}"
+                                AutomationProperties.AutomationId="LocalRepositoryActionsPreviewButton">
+                                <FontIcon Glyph="&#xE712;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" />
+                                <Button.Flyout>
+                                    <MenuFlyout>
+                                        <MenuFlyoutItem x:Name="LocalMoveUpItem" Click="LocalMenuPreview_Click" />
+                                        <MenuFlyoutItem x:Name="LocalMoveDownItem" Click="LocalMenuPreview_Click" />
+                                        <MenuFlyoutSeparator />
+                                        <MenuFlyoutItem x:Name="LocalUninstallItem" Click="LocalMenuPreview_Click" />
+                                    </MenuFlyout>
+                                </Button.Flyout>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+            </Grid>
+
+            <!-- Supported Candidate Repositories Header + Filter -->
+            <Grid x:Name="CandidatesHeaderGrid" ColumnSpacing="12" RowSpacing="10" Margin="0,6,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="FilterColumn" Width="240" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+                <StackPanel x:Name="CandidatesHeaderCopy" Spacing="3" VerticalAlignment="Center">
+                    <TextBlock x:Name="CandidatesHeading" Style="{StaticResource SectionHeadingTextStyle}" />
+                    <TextBlock x:Name="CandidatesDescription" Style="{StaticResource CardSubtitleTextStyle}" />
+                </StackPanel>
+                <TextBox
+                    x:Name="FilterTextBox"
+                    Grid.Column="1"
+                    VerticalAlignment="Center"
+                    CornerRadius="8"
+                    TextChanged="FilterTextBox_TextChanged" />
+            </Grid>
+
+            <!-- Data-Driven Candidate List -->
+            <ItemsRepeater x:Name="CandidatesRepeater">
+                <ItemsRepeater.Layout>
+                    <StackLayout Spacing="10" />
+                </ItemsRepeater.Layout>
+                <ItemsRepeater.ItemTemplate>
+                    <DataTemplate x:DataType="services:RepositoryCandidateItem">
+                        <Border Style="{StaticResource CompactCardStyle}">
+                            <StackPanel Spacing="10">
+                                <Grid ColumnSpacing="12">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="36" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <Border
+                                        Width="36"
+                                        Height="36"
+                                        CornerRadius="9"
+                                        VerticalAlignment="Center"
+                                        Background="{StaticResource AppSurfaceElevatedBrush}"
+                                        BorderBrush="{StaticResource AppLineBrush}"
+                                        BorderThickness="1">
+                                        <FontIcon
+                                            Glyph="&#xE7B8;"
+                                            FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                            FontSize="15"
+                                            Foreground="{StaticResource AppAccentStrongBrush}" />
+                                    </Border>
+
+                                    <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                        <TextBlock
+                                            Text="{x:Bind Name, Mode=OneTime}"
+                                            Style="{StaticResource CardTitleTextStyle}" />
+                                        <TextBlock
+                                            Text="{x:Bind StatusText, Mode=OneWay}"
+                                            Style="{StaticResource CardSubtitleTextStyle}" />
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                        <Button
+                                            x:Name="RowUpdatePreviewButton"
+                                            Tag="{x:Bind}"
+                                            Style="{StaticResource SubtleOutlineButtonStyle}"
+                                            Visibility="{x:Bind ShowUpdatePreview, Mode=OneTime}"
+                                            Loaded="RowUpdateButton_Loaded"
+                                            Click="RowUpdatePreview_Click" />
+                                        <Button
+                                            Tag="{x:Bind}"
+                                            Style="{StaticResource SoftActionButtonStyle}"
+                                            Loaded="RowInstallButton_Loaded"
+                                            Click="RowInstall_Click">
+                                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                                <FontIcon Glyph="&#xE896;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="13" />
+                                                <TextBlock FontSize="12" FontWeight="SemiBold" Text="Demo" />
+                                            </StackPanel>
+                                        </Button>
+                                    </StackPanel>
+                                </Grid>
+
+                                <!-- Per-row memory demo progress -->
+                                <StackPanel
+                                    Spacing="5"
+                                    Visibility="{x:Bind IsDemoActive, Mode=OneWay}">
+                                    <TextBlock
+                                        Text="{x:Bind DemoStatusText, Mode=OneWay}"
+                                        FontSize="11"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource AppAccentStrongBrush}"
+                                        TextWrapping="Wrap" />
+                                    <ProgressBar
+                                        Minimum="0"
+                                        Maximum="100"
+                                        Height="5"
+                                        Value="{x:Bind DemoProgress, Mode=OneWay}"
+                                        Foreground="{StaticResource AppAccentBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsRepeater.ItemTemplate>
+            </ItemsRepeater>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

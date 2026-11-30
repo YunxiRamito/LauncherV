@@ -7,11 +7,15 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls" />
+                <ResourceDictionary Source="ms-appx:///Themes/AppTheme.xaml" />
             </ResourceDictionary.MergedDictionaries>
             <ItemsPanelTemplate x:Key="LauncherRankBadgePanelTemplate">
                 <local:LauncherRankBadgeWrapPanel>
                     <local:LauncherRankBadgeWrapPanel.ChildrenTransitions>
-                        <TransitionCollection><AddDeleteThemeTransition /><RepositionThemeTransition /></TransitionCollection>
+                        <TransitionCollection>
+                            <AddDeleteThemeTransition />
+                            <RepositionThemeTransition />
+                        </TransitionCollection>
                     </local:LauncherRankBadgeWrapPanel.ChildrenTransitions>
                 </local:LauncherRankBadgeWrapPanel>
             </ItemsPanelTemplate>

@@ -1,0 +1,169 @@
+<Page
+    x:Class="LauncherVI.Views.Settings.ConnectionSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent"
+    NavigationCacheMode="Disabled">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalScrollMode="Enabled" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" IsTabStop="False">
+        <StackPanel x:Name="PageRoot" HorizontalAlignment="Stretch" Padding="24,18,24,24" Spacing="16" XYFocusKeyboardNavigation="Enabled">
+            <TextBlock x:Name="PageHeading" Style="{StaticResource PageTitleTextStyle}" />
+
+            <!-- Route Selection & Latency Probe Card -->
+            <Border Style="{StaticResource SurfaceCardStyle}">
+                <StackPanel Spacing="12">
+                    <StackPanel Spacing="3">
+                        <TextBlock x:Name="RouteTitle" Style="{StaticResource SectionHeadingTextStyle}" />
+                        <TextBlock x:Name="RouteHint" Style="{StaticResource CardSubtitleTextStyle}" />
+                    </StackPanel>
+
+                    <Grid ColumnSpacing="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <ComboBox
+                            x:Name="SourceSelector"
+                            Style="{StaticResource LauncherComboBoxStyle}"
+                            SelectionChanged="Source_Changed"
+                            AutomationProperties.AutomationId="ConnectionSourceSelector" />
+                        <Button
+                            x:Name="LatencyButton"
+                            Grid.Column="1"
+                            Style="{StaticResource SoftActionButtonStyle}"
+                            Click="Latency_Click"
+                            AutomationProperties.AutomationId="ConnectionLatencyButton">
+                            <StackPanel Orientation="Horizontal" Spacing="6">
+                                <FontIcon Glyph="&#xE945;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" />
+                                <TextBlock x:Name="LatencyButtonLabel" FontSize="12" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <Border Height="1" Background="{StaticResource AppLineBrush}" />
+
+                    <Grid ColumnSpacing="12">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                            <TextBlock x:Name="AutoTitle" Style="{StaticResource CardTitleTextStyle}" />
+                            <TextBlock x:Name="EffectiveRouteText" Style="{StaticResource CardSubtitleTextStyle}" />
+                            <TextBlock x:Name="TestStatusText" FontSize="12" FontWeight="SemiBold" Foreground="{StaticResource AppAccentStrongBrush}" AutomationProperties.LiveSetting="Polite" />
+                        </StackPanel>
+                        <ToggleSwitch
+                            x:Name="AutomaticToggle"
+                            Grid.Column="1"
+                            VerticalAlignment="Center"
+                            Toggled="Automatic_Toggled"
+                            AutomationProperties.AutomationId="ConnectionAutomaticRoute" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Proxy Configuration Card -->
+            <Border Style="{StaticResource SurfaceCardStyle}">
+                <StackPanel Spacing="14">
+                    <StackPanel Spacing="3">
+                        <TextBlock x:Name="ProxyTitle" Style="{StaticResource SectionHeadingTextStyle}" />
+                        <TextBlock x:Name="ProxyHint" Style="{StaticResource CardSubtitleTextStyle}" />
+                    </StackPanel>
+
+                    <StackPanel Spacing="4">
+                        <RadioButton x:Name="DirectRadio" GroupName="LauncherProxyMode" Checked="ProxyMode_Checked" AutomationProperties.AutomationId="ConnectionProxyDirect" />
+                        <RadioButton x:Name="SystemRadio" GroupName="LauncherProxyMode" Checked="ProxyMode_Checked" AutomationProperties.AutomationId="ConnectionProxySystem" />
+                        <RadioButton x:Name="CustomRadio" GroupName="LauncherProxyMode" Checked="ProxyMode_Checked" AutomationProperties.AutomationId="ConnectionProxyCustom" />
+                    </StackPanel>
+
+                    <StackPanel x:Name="CustomProxyPanel" Spacing="10" Visibility="Collapsed">
+                        <StackPanel Spacing="4">
+                            <TextBlock x:Name="ProtocolLabel" Style="{StaticResource CardTitleTextStyle}" />
+                            <ComboBox
+                                x:Name="ProtocolSelector"
+                                Style="{StaticResource LauncherComboBoxStyle}"
+                                SelectionChanged="Protocol_Changed"
+                                AutomationProperties.AutomationId="ConnectionProxyProtocol">
+                                <ComboBoxItem Content="HTTP" />
+                                <ComboBoxItem Content="HTTPS" />
+                                <ComboBoxItem Content="SOCKS5" />
+                            </ComboBox>
+                        </StackPanel>
+
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="124" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="HostLabel" Style="{StaticResource CardTitleTextStyle}" />
+                                <TextBox
+                                    x:Name="HostBox"
+                                    PlaceholderText="127.0.0.1"
+                                    MaxLength="253"
+                                    CornerRadius="8"
+                                    TextChanged="Address_TextChanged"
+                                    LostFocus="Address_LostFocus"
+                                    AutomationProperties.AutomationId="ConnectionProxyHost" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Spacing="4">
+                                <TextBlock x:Name="PortLabel" Style="{StaticResource CardTitleTextStyle}" />
+                                <TextBox
+                                    x:Name="PortBox"
+                                    PlaceholderText="7890"
+                                    MaxLength="5"
+                                    CornerRadius="8"
+                                    TextChanged="Address_TextChanged"
+                                    LostFocus="Address_LostFocus"
+                                    AutomationProperties.AutomationId="ConnectionProxyPort" />
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock
+                            x:Name="InvalidAddressText"
+                            FontSize="12"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource AppWarningBrush}"
+                            TextWrapping="Wrap"
+                            Visibility="Collapsed"
+                            AutomationProperties.LiveSetting="Polite" />
+                    </StackPanel>
+
+                    <Border Height="1" Background="{StaticResource AppLineBrush}" />
+
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                            <TextBlock x:Name="DownloadTitle" Style="{StaticResource CardTitleTextStyle}" />
+                            <TextBlock x:Name="DownloadHint" Style="{StaticResource CardSubtitleTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="DownloadToggle" Grid.Column="1" VerticalAlignment="Center" Toggled="Scope_Toggled" AutomationProperties.AutomationId="ConnectionProxyDownloadToggle" />
+                    </Grid>
+
+                    <Grid ColumnSpacing="14">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="3" VerticalAlignment="Center">
+                            <TextBlock x:Name="WebsiteTitle" Style="{StaticResource CardTitleTextStyle}" />
+                            <TextBlock x:Name="WebsiteHint" Style="{StaticResource CardSubtitleTextStyle}" />
+                        </StackPanel>
+                        <ToggleSwitch x:Name="WebsiteToggle" Grid.Column="1" VerticalAlignment="Center" Toggled="Scope_Toggled" AutomationProperties.AutomationId="ConnectionProxyWebsiteToggle" />
+                    </Grid>
+
+                    <TextBlock
+                        x:Name="SaveStatusText"
+                        FontSize="12"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource AppWarningBrush}"
+                        TextWrapping="Wrap"
+                        Visibility="Collapsed"
+                        AutomationProperties.LiveSetting="Polite" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

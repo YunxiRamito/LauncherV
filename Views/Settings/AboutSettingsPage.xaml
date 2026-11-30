@@ -1,0 +1,76 @@
+<Page
+    x:Class="LauncherVI.Views.Settings.AboutSettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Background="Transparent"
+    NavigationCacheMode="Disabled">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" VerticalScrollMode="Enabled" HorizontalScrollBarVisibility="Disabled" HorizontalScrollMode="Disabled" IsTabStop="False">
+        <StackPanel x:Name="PageRoot" HorizontalAlignment="Stretch" Padding="24,18,24,24" Spacing="16" XYFocusKeyboardNavigation="Enabled">
+            <TextBlock x:Name="PageHeading" Style="{StaticResource PageTitleTextStyle}" />
+
+            <!-- Brand Identity Card -->
+            <Border Style="{StaticResource SurfaceCardStyle}" Padding="24,22">
+                <Grid ColumnSpacing="18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="56" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Border
+                        Width="56"
+                        Height="56"
+                        CornerRadius="14"
+                        VerticalAlignment="Top"
+                        Background="{StaticResource AppAccentBrush}">
+                        <TextBlock
+                            Text="VI"
+                            FontSize="24"
+                            FontWeight="Black"
+                            Foreground="{StaticResource AppOnAccentBrush}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                    </Border>
+                    <StackPanel Grid.Column="1" Spacing="8">
+                        <StackPanel Spacing="2">
+                            <TextBlock Text="RAMIRINKO" FontSize="11" FontWeight="Bold" CharacterSpacing="100" Foreground="{StaticResource AppAccentStrongBrush}" />
+                            <TextBlock Text="Launcher VI" FontSize="24" FontWeight="Bold" Foreground="{StaticResource AppTextPrimaryBrush}" />
+                        </StackPanel>
+                        <TextBlock x:Name="AboutDescriptionText" Style="{StaticResource CardSubtitleTextStyle}" />
+
+                        <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,6,0,0">
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="AboutVersionLabel" Style="{StaticResource CardSubtitleTextStyle}" />
+                                <Border Padding="10,4" CornerRadius="6" HorizontalAlignment="Left" Background="{StaticResource AppAccentSoftBrush}">
+                                    <TextBlock
+                                        x:Name="AboutVersionValue"
+                                        FontSize="13"
+                                        FontWeight="Bold"
+                                        Foreground="{StaticResource AppOnAccentSoftBrush}"
+                                        AutomationProperties.AutomationId="AboutVersionValue" />
+                                </Border>
+                            </StackPanel>
+
+                            <StackPanel Spacing="4">
+                                <TextBlock x:Name="AboutFileVersionLabel" Style="{StaticResource CardSubtitleTextStyle}" />
+                                <Border Padding="10,4" CornerRadius="6" HorizontalAlignment="Left" Background="{StaticResource AppSurfaceElevatedBrush}">
+                                    <TextBlock
+                                        x:Name="AboutFileVersionValue"
+                                        FontSize="13"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource AppTextPrimaryBrush}" />
+                                </Border>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Protocol Card -->
+            <Border Style="{StaticResource CompactCardStyle}">
+                <StackPanel Spacing="5">
+                    <TextBlock x:Name="ProtocolHeading" Style="{StaticResource CardTitleTextStyle}" />
+                    <TextBlock x:Name="ProtocolBody" Style="{StaticResource CardSubtitleTextStyle}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

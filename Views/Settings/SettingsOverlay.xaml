@@ -1,0 +1,308 @@
+<UserControl
+    x:Class="LauncherVI.Views.Settings.SettingsOverlay"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Visibility="Collapsed"
+    IsTabStop="False"
+    SizeChanged="Overlay_SizeChanged">
+    <Grid x:Name="OverlayRoot">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="ParentDrawerColumn" Width="264" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Right-side In-App Frosted Blur Backdrop (covers entire stage behind drawers) -->
+        <Grid
+            x:Name="BackdropLayer"
+            Grid.ColumnSpan="2"
+            Canvas.ZIndex="0"
+            Tapped="BackdropLayer_Tapped">
+            <Grid.Background>
+                <AcrylicBrush
+                    x:Name="BackdropBlurBrush"
+                    TintColor="#0E111A"
+                    TintOpacity="0.42"
+                    TintLuminosityOpacity="0.56"
+                    FallbackColor="#CC0E111A" />
+            </Grid.Background>
+        </Grid>
+
+        <!-- Stage 2: Child Sub-Page Panel (pops out rightward from behind ParentDrawer) -->
+        <Grid
+            x:Name="ChildHostGrid"
+            Grid.Column="1"
+            Canvas.ZIndex="1"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch">
+            <Border
+                x:Name="ChildPanel"
+                MaxWidth="780"
+                HorizontalAlignment="Left"
+                VerticalAlignment="Stretch"
+                BorderBrush="{StaticResource AppLineBrush}"
+                BorderThickness="0,0,1,0"
+                Visibility="Collapsed">
+                <Border.Background>
+                    <AcrylicBrush
+                        x:Name="ChildPanelBrush"
+                        TintColor="#141827"
+                        TintOpacity="0.82"
+                        TintLuminosityOpacity="0.88"
+                        FallbackColor="#F2141827" />
+                </Border.Background>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Child Top Header Bar with Back & Close -->
+                    <Border
+                        Grid.Row="0"
+                        Padding="18,14,16,12"
+                        BorderBrush="{StaticResource AppLineBrush}"
+                        BorderThickness="0,0,0,1">
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <Button
+                                x:Name="ChildBackButton"
+                                Height="34"
+                                Padding="10,0"
+                                CornerRadius="8"
+                                Background="{StaticResource AppAccentSoftBrush}"
+                                Foreground="{StaticResource AppOnAccentSoftBrush}"
+                                BorderThickness="0"
+                                Click="ChildBackButton_Click"
+                                FocusVisualPrimaryBrush="{StaticResource AppFocusBrush}"
+                                FocusVisualSecondaryBrush="{StaticResource AppFocusHaloBrush}"
+                                AutomationProperties.AutomationId="SettingsChildBackButton">
+                                <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                    <FontIcon Glyph="&#xE72B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" />
+                                    <TextBlock x:Name="ChildBackLabel" FontSize="12" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <TextBlock
+                                    x:Name="ChildSectionTitle"
+                                    FontSize="12"
+                                    FontWeight="SemiBold"
+                                    Foreground="{StaticResource AppTextSecondaryBrush}"
+                                    VerticalAlignment="Center"
+                                    TextTrimming="CharacterEllipsis" />
+                                <Border
+                                    Padding="6,2"
+                                    CornerRadius="4"
+                                    VerticalAlignment="Center"
+                                    Background="{StaticResource AppSurfaceElevatedBrush}"
+                                    BorderBrush="{StaticResource AppLineBrush}"
+                                    BorderThickness="1">
+                                    <TextBlock
+                                        Text="ESC / ⌫"
+                                        FontSize="10"
+                                        FontWeight="SemiBold"
+                                        Foreground="{StaticResource AppTextSecondaryBrush}" />
+                                </Border>
+                            </StackPanel>
+
+                            <Button
+                                x:Name="ChildCloseButton"
+                                Grid.Column="2"
+                                Width="34"
+                                Height="34"
+                                Padding="0"
+                                CornerRadius="8"
+                                Background="Transparent"
+                                Foreground="{StaticResource AppTextSecondaryBrush}"
+                                BorderThickness="0"
+                                Click="CloseOverlay_Click"
+                                FocusVisualPrimaryBrush="{StaticResource AppFocusBrush}"
+                                FocusVisualSecondaryBrush="{StaticResource AppFocusHaloBrush}">
+                                <FontIcon Glyph="&#xE8BB;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" />
+                            </Button>
+                        </Grid>
+                    </Border>
+
+                    <!-- Lazy-Loaded Settings Sub-Page Frame -->
+                    <Frame
+                        x:Name="ChildFrame"
+                        Grid.Row="1"
+                        Background="Transparent"
+                        IsNavigationStackEnabled="False" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Stage 1: Left GTA-Style Parent Drawer (higher Z-index so ChildPanel emerges from beneath it) -->
+        <Border
+            x:Name="ParentDrawer"
+            Grid.Column="0"
+            Canvas.ZIndex="2"
+            BorderBrush="{StaticResource AppLineBrush}"
+            BorderThickness="0,0,1,0">
+            <Border.Background>
+                <AcrylicBrush
+                    x:Name="ParentDrawerBrush"
+                    TintColor="#111522"
+                    TintOpacity="0.88"
+                    TintLuminosityOpacity="0.92"
+                    FallbackColor="#F5111522" />
+            </Border.Background>
+            <Grid Padding="18,22,16,18">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- GTA-Style Eyebrow + Bold Header -->
+                <Grid Grid.Row="0" Margin="6,0,2,18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Spacing="4">
+                        <TextBlock
+                            Text="LAUNCHER VI // SETTINGS"
+                            FontSize="10"
+                            FontWeight="Bold"
+                            CharacterSpacing="90"
+                            Foreground="{StaticResource AppAccentStrongBrush}" />
+                        <TextBlock
+                            x:Name="ParentHeading"
+                            FontSize="26"
+                            FontWeight="Black"
+                            Foreground="{StaticResource AppTextPrimaryBrush}" />
+                        <Border
+                            Width="36"
+                            Height="3"
+                            Margin="0,4,0,0"
+                            CornerRadius="2"
+                            HorizontalAlignment="Left"
+                            Background="{StaticResource AppAccentBrush}" />
+                    </StackPanel>
+                    <Button
+                        x:Name="DrawerCloseButton"
+                        Grid.Column="1"
+                        Width="34"
+                        Height="34"
+                        Padding="0"
+                        CornerRadius="8"
+                        VerticalAlignment="Top"
+                        Background="Transparent"
+                        Foreground="{StaticResource AppTextSecondaryBrush}"
+                        BorderThickness="0"
+                        Click="CloseOverlay_Click"
+                        FocusVisualPrimaryBrush="{StaticResource AppFocusBrush}"
+                        FocusVisualSecondaryBrush="{StaticResource AppFocusHaloBrush}">
+                        <FontIcon Glyph="&#xE8BB;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="12" />
+                    </Button>
+                </Grid>
+
+                <!-- Parent Category Menu -->
+                <ScrollViewer
+                    Grid.Row="1"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollMode="Disabled"
+                    HorizontalScrollBarVisibility="Disabled"
+                    IsTabStop="False">
+                    <StackPanel x:Name="CategoryList" Spacing="6" XYFocusKeyboardNavigation="Enabled">
+                        <Button x:Name="GeneralButton" Tag="General" Style="{StaticResource SettingsNavButtonStyle}" Height="48" Click="CategoryButton_Click" PreviewKeyDown="CategoryButton_PreviewKeyDown" AutomationProperties.AutomationId="SettingsGeneralButton">
+                            <Grid ColumnSpacing="11">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Border x:Name="GeneralMarker" Width="3" Height="20" CornerRadius="2" Background="{StaticResource AppAccentBrush}" Opacity="0" />
+                                <FontIcon Grid.Column="1" Glyph="&#xE713;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" />
+                                <TextBlock x:Name="GeneralLabel" Grid.Column="2" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <FontIcon x:Name="GeneralChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Opacity="0.65" />
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="AccountButton" Tag="Account" Style="{StaticResource SettingsNavButtonStyle}" Height="48" Click="CategoryButton_Click" PreviewKeyDown="CategoryButton_PreviewKeyDown" AutomationProperties.AutomationId="SettingsAccountButton">
+                            <Grid ColumnSpacing="11">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Border x:Name="AccountMarker" Width="3" Height="20" CornerRadius="2" Background="{StaticResource AppAccentBrush}" Opacity="0" />
+                                <FontIcon Grid.Column="1" Glyph="&#xE77B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" />
+                                <TextBlock x:Name="AccountLabel" Grid.Column="2" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <FontIcon x:Name="AccountChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Opacity="0.65" />
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="ConnectionButton" Tag="Connection" Style="{StaticResource SettingsNavButtonStyle}" Height="48" Click="CategoryButton_Click" PreviewKeyDown="CategoryButton_PreviewKeyDown" AutomationProperties.AutomationId="SettingsConnectionButton">
+                            <Grid ColumnSpacing="11">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Border x:Name="ConnectionMarker" Width="3" Height="20" CornerRadius="2" Background="{StaticResource AppAccentBrush}" Opacity="0" />
+                                <FontIcon Grid.Column="1" Glyph="&#xE839;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" />
+                                <TextBlock x:Name="ConnectionLabel" Grid.Column="2" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <FontIcon x:Name="ConnectionChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Opacity="0.65" />
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="AppearanceButton" Tag="Appearance" Style="{StaticResource SettingsNavButtonStyle}" Height="48" Click="CategoryButton_Click" PreviewKeyDown="CategoryButton_PreviewKeyDown" AutomationProperties.AutomationId="SettingsAppearanceButton">
+                            <Grid ColumnSpacing="11">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Border x:Name="AppearanceMarker" Width="3" Height="20" CornerRadius="2" Background="{StaticResource AppAccentBrush}" Opacity="0" />
+                                <FontIcon Grid.Column="1" Glyph="&#xE790;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" />
+                                <TextBlock x:Name="AppearanceLabel" Grid.Column="2" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <FontIcon x:Name="AppearanceChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Opacity="0.65" />
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="UpdatesButton" Tag="Updates" Style="{StaticResource SettingsNavButtonStyle}" Height="48" Click="CategoryButton_Click" PreviewKeyDown="CategoryButton_PreviewKeyDown" AutomationProperties.AutomationId="SettingsUpdatesButton">
+                            <Grid ColumnSpacing="11">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Border x:Name="UpdatesMarker" Width="3" Height="20" CornerRadius="2" Background="{StaticResource AppAccentBrush}" Opacity="0" />
+                                <FontIcon Grid.Column="1" Glyph="&#xE895;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" />
+                                <TextBlock x:Name="UpdatesLabel" Grid.Column="2" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <FontIcon x:Name="UpdatesChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Opacity="0.65" />
+                            </Grid>
+                        </Button>
+
+                        <Button x:Name="AboutButton" Tag="About" Style="{StaticResource SettingsNavButtonStyle}" Height="48" Click="CategoryButton_Click" PreviewKeyDown="CategoryButton_PreviewKeyDown" AutomationProperties.AutomationId="SettingsAboutButton">
+                            <Grid ColumnSpacing="11">
+                                <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="20"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                <Border x:Name="AboutMarker" Width="3" Height="20" CornerRadius="2" Background="{StaticResource AppAccentBrush}" Opacity="0" />
+                                <FontIcon Grid.Column="1" Glyph="&#xE946;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="15" />
+                                <TextBlock x:Name="AboutLabel" Grid.Column="2" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                                <FontIcon x:Name="AboutChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="11" Opacity="0.65" />
+                            </Grid>
+                        </Button>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Footer Version + Esc/Backspace Hint -->
+                <StackPanel Grid.Row="2" Spacing="8" Margin="6,14,6,0">
+                    <Border Height="1" Background="{StaticResource AppLineBrush}" />
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Spacing="1">
+                            <TextBlock Text="LAUNCHER VI" FontSize="10" FontWeight="Bold" CharacterSpacing="80" Foreground="{StaticResource AppAccentStrongBrush}" />
+                            <TextBlock x:Name="DrawerVersionText" FontSize="11" Foreground="{StaticResource AppTextSecondaryBrush}" />
+                        </StackPanel>
+                        <Border
+                            Grid.Column="1"
+                            Padding="7,3"
+                            CornerRadius="5"
+                            VerticalAlignment="Center"
+                            Background="{StaticResource AppSurfaceElevatedBrush}"
+                            BorderBrush="{StaticResource AppLineBrush}"
+                            BorderThickness="1">
+                            <TextBlock
+                                Text="ESC / ⌫"
+                                FontSize="10"
+                                FontWeight="SemiBold"
+                                Foreground="{StaticResource AppTextSecondaryBrush}" />
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

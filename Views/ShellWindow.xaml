@@ -1,0 +1,320 @@
+<Window
+    x:Class="LauncherVI.Views.ShellWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:LauncherVI"
+    xmlns:settings="using:LauncherVI.Views.Settings"
+    Title="Launcher VI">
+    <Grid x:Name="RootGrid" Background="{StaticResource AppCanvasBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="46" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="80" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Custom Native Extended Title Bar -->
+        <Border
+            x:Name="TitleBarContainer"
+            Grid.Row="0"
+            Grid.ColumnSpan="2"
+            Canvas.ZIndex="20"
+            Background="{StaticResource AppTitleBarBrush}"
+            BorderBrush="{StaticResource AppLineBrush}"
+            BorderThickness="0,0,0,1">
+            <Grid x:Name="AppTitleBar">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition x:Name="RightCaptionInset" Width="138" />
+                </Grid.ColumnDefinitions>
+                <StackPanel
+                    Orientation="Horizontal"
+                    Spacing="10"
+                    VerticalAlignment="Center"
+                    Margin="16,0,0,0">
+                    <Border
+                        Width="26"
+                        Height="26"
+                        CornerRadius="7"
+                        Background="{StaticResource AppAccentBrush}">
+                        <TextBlock
+                            Text="VI"
+                            FontSize="12"
+                            FontWeight="ExtraBold"
+                            Foreground="{StaticResource AppOnAccentBrush}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center" />
+                    </Border>
+                    <TextBlock
+                        Text="Launcher VI"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Foreground="{StaticResource AppTextPrimaryBrush}"
+                        VerticalAlignment="Center" />
+                    <Border
+                        x:Name="VersionBadge"
+                        Padding="7,2"
+                        CornerRadius="5"
+                        VerticalAlignment="Center"
+                        Background="{StaticResource AppAccentSoftBrush}">
+                        <TextBlock
+                            x:Name="VersionBadgeText"
+                            FontSize="11"
+                            FontWeight="SemiBold"
+                            Foreground="{StaticResource AppOnAccentSoftBrush}" />
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Left Narrow Icon Navigation Rail -->
+        <Border
+            x:Name="NavRail"
+            Grid.Row="1"
+            Grid.Column="0"
+            Canvas.ZIndex="10"
+            Background="{StaticResource AppNavRailBrush}"
+            BorderBrush="{StaticResource AppLineBrush}"
+            BorderThickness="0,0,1,0"
+            Padding="0,14,0,14">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Top Primary Routes -->
+                <StackPanel Grid.Row="0" Spacing="8" XYFocusKeyboardNavigation="Enabled">
+                    <!-- Home -->
+                    <Grid>
+                        <Border
+                            x:Name="HomeIndicator"
+                            Width="3"
+                            Height="24"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            CornerRadius="2"
+                            Background="{StaticResource AppAccentBrush}" />
+                        <Button
+                            x:Name="HomeNavButton"
+                            Style="{StaticResource NavRailButtonStyle}"
+                            Click="NavHome_Click"
+                            AutomationProperties.AutomationId="NavHomeButton">
+                            <StackPanel Spacing="3" HorizontalAlignment="Center">
+                                <FontIcon
+                                    x:Name="HomeNavIcon"
+                                    Glyph="&#xE80F;"
+                                    FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                    FontSize="18" />
+                                <TextBlock
+                                    x:Name="HomeNavLabel"
+                                    FontSize="10"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    MaxLines="1" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Repositories -->
+                    <Grid>
+                        <Border
+                            x:Name="ReposIndicator"
+                            Width="3"
+                            Height="24"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            CornerRadius="2"
+                            Background="{StaticResource AppAccentBrush}"
+                            Opacity="0" />
+                        <Button
+                            x:Name="ReposNavButton"
+                            Style="{StaticResource NavRailButtonStyle}"
+                            Click="NavRepositories_Click"
+                            AutomationProperties.AutomationId="NavRepositoriesButton">
+                            <StackPanel Spacing="3" HorizontalAlignment="Center">
+                                <FontIcon
+                                    x:Name="ReposNavIcon"
+                                    Glyph="&#xE8B7;"
+                                    FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                    FontSize="18" />
+                                <TextBlock
+                                    x:Name="ReposNavLabel"
+                                    FontSize="10"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    MaxLines="1" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+
+                    <!-- Saves & Paths -->
+                    <Grid>
+                        <Border
+                            x:Name="SavesIndicator"
+                            Width="3"
+                            Height="24"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            CornerRadius="2"
+                            Background="{StaticResource AppAccentBrush}"
+                            Opacity="0" />
+                        <Button
+                            x:Name="SavesNavButton"
+                            Style="{StaticResource NavRailButtonStyle}"
+                            Click="NavSaves_Click"
+                            AutomationProperties.AutomationId="NavSavesButton">
+                            <StackPanel Spacing="3" HorizontalAlignment="Center">
+                                <FontIcon
+                                    x:Name="SavesNavIcon"
+                                    Glyph="&#xE74E;"
+                                    FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                    FontSize="18" />
+                                <TextBlock
+                                    x:Name="SavesNavLabel"
+                                    FontSize="10"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    MaxLines="1" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+
+                <!-- Bottom Account Avatar + Settings -->
+                <StackPanel Grid.Row="1" Spacing="10" HorizontalAlignment="Center" XYFocusKeyboardNavigation="Enabled">
+                    <Border Height="1" Width="38" Background="{StaticResource AppLineBrush}" />
+
+                    <!-- Quick Account Avatar -->
+                    <Button
+                        x:Name="RailAvatarButton"
+                        Width="44"
+                        Height="44"
+                        Padding="0"
+                        CornerRadius="22"
+                        BorderThickness="1"
+                        BorderBrush="{StaticResource AppLineBrush}"
+                        Background="{StaticResource AppSurfaceElevatedBrush}"
+                        HorizontalAlignment="Center"
+                        UseSystemFocusVisuals="False"
+                        AutomationProperties.AutomationId="RailAvatarButton">
+                        <Grid Width="42" Height="42">
+                            <PersonPicture
+                                x:Name="RailAvatarPicture"
+                                Width="38"
+                                Height="38"
+                                IsTabStop="False"
+                                IsHitTestVisible="False"
+                                AutomationProperties.AccessibilityView="Raw" />
+                            <Ellipse
+                                x:Name="RailAvatarOnlineDot"
+                                Width="10"
+                                Height="10"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                Margin="0,0,2,2"
+                                StrokeThickness="2"
+                                Stroke="{StaticResource AppNavRailBrush}"
+                                Fill="{StaticResource AppOnlineBrush}"
+                                Visibility="Collapsed" />
+                        </Grid>
+                        <Button.Flyout>
+                            <MenuFlyout x:Name="RailAvatarMenu" Placement="RightEdgeAlignedBottom" Opening="RailAvatarMenu_Opening">
+                                <MenuFlyoutItem x:Name="RailSignInItem" Click="RailSignInItem_Click">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE774;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Name="RailAccountItem" Click="RailAccountItem_Click">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE77B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutItem x:Name="RailPersonalCenterItem" Click="RailPersonalCenterItem_Click">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon Glyph="&#xE8A7;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                                <MenuFlyoutSeparator x:Name="RailSignOutSeparator" />
+                                <MenuFlyoutItem
+                                    x:Name="RailSignOutItem"
+                                    Click="RailSignOutItem_Click"
+                                    Foreground="{ThemeResource SystemFillColorCriticalBrush}">
+                                    <MenuFlyoutItem.Icon>
+                                        <FontIcon
+                                            Glyph="&#xF3B1;"
+                                            FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                            Foreground="{ThemeResource SystemFillColorCriticalBrush}" />
+                                    </MenuFlyoutItem.Icon>
+                                </MenuFlyoutItem>
+                            </MenuFlyout>
+                        </Button.Flyout>
+                    </Button>
+
+                    <!-- Settings -->
+                    <Grid>
+                        <Border
+                            x:Name="SettingsIndicator"
+                            Width="3"
+                            Height="24"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            CornerRadius="2"
+                            Background="{StaticResource AppAccentBrush}"
+                            Opacity="0" />
+                        <Button
+                            x:Name="SettingsNavButton"
+                            Style="{StaticResource NavRailButtonStyle}"
+                            Click="NavSettings_Click"
+                            AutomationProperties.AutomationId="NavSettingsButton">
+                            <StackPanel Spacing="3" HorizontalAlignment="Center">
+                                <FontIcon
+                                    x:Name="SettingsNavIcon"
+                                    Glyph="&#xE713;"
+                                    FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                    FontSize="18" />
+                                <TextBlock
+                                    x:Name="SettingsNavLabel"
+                                    FontSize="10"
+                                    FontWeight="SemiBold"
+                                    HorizontalAlignment="Center"
+                                    TextTrimming="CharacterEllipsis"
+                                    MaxLines="1" />
+                            </StackPanel>
+                        </Button>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content Host Frame -->
+        <Frame
+            x:Name="ContentFrame"
+            Grid.Row="1"
+            Grid.Column="1"
+            Canvas.ZIndex="1"
+            Background="Transparent"
+            IsNavigationStackEnabled="False" />
+
+        <!-- GTA 6 Two-Stage Settings Overlay (slides out from behind NavRail, blurs stage behind) -->
+        <settings:SettingsOverlay
+            x:Name="SettingsHost"
+            Grid.Row="1"
+            Grid.Column="1"
+            Canvas.ZIndex="5" />
+
+        <!-- PR #4 Full-Window Layered Theme Playback (Intro & Game Launch Loading Screen) -->
+        <local:LauncherThemePlayback
+            x:Name="ThemePlayback"
+            Grid.Row="0"
+            Grid.RowSpan="2"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            Canvas.ZIndex="30" />
+    </Grid>
+</Window>

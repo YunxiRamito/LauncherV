@@ -19,6 +19,7 @@
     <FileVersion>0.1.1.0</FileVersion>
     <InformationalVersion>0.1.0-alpha.1</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <DefaultItemExcludes>$(DefaultItemExcludes);.build-state/**;dist/**;server/**;InfoHost/**;Updates/**;tests/**</DefaultItemExcludes>
   </PropertyGroup>
   <ItemGroup>
     <Compile Remove="Program.cs" />
@@ -36,9 +37,9 @@
           CopyToPublishDirectory="PreserveNewest" />
     <PackageReference Include="Microsoft.WindowsAppSDK" Version="1.8.260804001" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools.WinUIAnalyzer" Version="0.8.0" PrivateAssets="all" />
-    <ProjectReference Include="InfoHost/LauncherVI.InfoHost.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="InfoHost/LauncherVI.InfoHost.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
     <ProjectReference Include="Updates/LauncherVI.Updates.csproj" />
-    <ProjectReference Include="Updates/UpdateHelper/UpdateHelper.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="Updates/UpdateHelper/UpdateHelper.csproj" ReferenceOutputAssembly="false" Private="false" ExcludeAssets="all" />
   </ItemGroup>
   <Target Name="CopyLauncherInfoHostToBuild" AfterTargets="Build">
     <ItemGroup>
@@ -62,6 +63,19 @@
              Properties="Configuration=$(Configuration);RuntimeIdentifier=win-x64;UpdateTrustConfigurationFile=$(UpdateTrustConfigurationFile);PublishDir=$(MSBuildThisFileDirectory)Updates/UpdateHelper/bin/$(Configuration)/net8.0-windows10.0.22621.0/win-x64/publish/" />
     <Copy SourceFiles="$(MSBuildThisFileDirectory)Updates/UpdateHelper/bin/$(Configuration)/net8.0-windows10.0.22621.0/win-x64/publish/LauncherVI.UpdateHelper.exe"
           DestinationFolder="$(OutDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyLauncherUpdateHelperToPublish" AfterTargets="Publish">
+    <Copy SourceFiles="$(MSBuildThisFileDirectory)Updates/UpdateHelper/bin/$(Configuration)/net8.0-windows10.0.22621.0/win-x64/publish/LauncherVI.UpdateHelper.exe"
+          DestinationFolder="$(PublishDir)"
+          SkipUnchangedFiles="true" />
+  </Target>
+  <Target Name="CopyLauncherXamlResourcesToPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <LauncherXamlPublishFile Include="$(OutDir)**/*.xbf;$(OutDir)LauncherVI.pri" Exclude="$(OutDir)info-host/**/*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(LauncherXamlPublishFile)"
+          DestinationFiles="@(LauncherXamlPublishFile->'$(PublishDir)%(RecursiveDir)%(Filename)%(Extension)')"
           SkipUnchangedFiles="true" />
   </Target>
 </Project>
