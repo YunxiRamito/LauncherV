@@ -450,7 +450,7 @@ public sealed partial class MainWindow : Window
         _mainFocusFrost.Attach(RepositoryPicker.FocusTargetButton);
         _mainFocusFrost.Attach(SettingsButton);
         _mainFocusFrost.Attach(LaunchButton, isPrimaryAccent: true);
-        _mainFocusFrost.Attach(MoreButton);
+        _mainFocusFrost.Attach(ParamsButton);
         _mainFocusFrost.Attach(SettingsRailButton);
         Stage.PreviewKeyDown += SpatialControl_PreviewKeyDown;
         foreach (Control control in _spatialControls)

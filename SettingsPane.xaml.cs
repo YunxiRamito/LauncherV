@@ -50,6 +50,7 @@ public sealed partial class SettingsPane : UserControl
     private Storyboard? _aboutStoryboard;
     private Storyboard? _accountStoryboard;
     private Storyboard? _emptyStoryboard;
+    private Storyboard? _appearanceStoryboard;
     private Storyboard? _selectionStoryboard;
     private bool _scaleFieldShown;
     private string? _nickname;
@@ -652,7 +653,7 @@ public sealed partial class SettingsPane : UserControl
 
     private CheckBox[] SettingsRailPageCheckBoxes() => [RailGeneralCheckBox, RailAccountCheckBox, RailConnectionCheckBox,
         RailGameDirectoryCheckBox, RailLaunchParamsCheckBox, RailSavesCheckBox,
-        RailPrecompileCheckBox,
+        RailPrecompileCheckBox, RailUpdatesCheckBox,
         RailPersonalizationCheckBox, RailAboutCheckBox];
 
     private void SettingsRailToggle_Toggled(object sender, RoutedEventArgs args)

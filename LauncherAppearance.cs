@@ -23,18 +23,19 @@ internal sealed record LauncherAppearanceSettings(AppearanceTheme Theme, Appeara
 {
     internal const int MinimumUiScale = 75;
     internal const int MaximumUiScale = 125;
-    internal static readonly string[] DefaultPinnedSettingsPages = ["general", "account", "connection", "personalization", "about"];
+    internal static readonly string[] DefaultPinnedSettingsPages = ["general", "account", "connection", "updates", "personalization", "about"];
 
     /// <summary>
-    /// Canonical order of the first-level settings pages: basics / game / look.
+    /// Canonical order of the first-level settings pages: basics / game / deploy / look.
     /// The category menu, the rail list, the rail page check boxes and the keyboard order
     /// all read this one list so a reorder never drifts between them.
-    /// 「repositorySection」与「updates」已移除：仓库选择回到主页，更新相关并入「关于」。
+    /// 「repositorySection」已移除（仓库选择回到主页）；「updates」保留，排在「关于」上方。
     /// </summary>
     internal static readonly string[] SettingsRailPageOrder =
     [
         "general", "account", "connection",
         "gameDirectory", "launchParams", "savesSection", "precompile",
+        "updates",
         "personalization", "about",
     ];
     internal static LauncherAppearanceSettings Defaults { get; } = new(AppearanceTheme.Light,
