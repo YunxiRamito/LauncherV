@@ -26,7 +26,6 @@ internal static class LauncherPaths
     internal static string IconCacheDir => Path.Combine(CacheDir, "icons");
     internal static string DownloadDir => Path.Combine(DataDir, "downloads");
     internal static string SaveBackupDir => Path.Combine(DataDir, "save-backups");
-    internal static string WallpaperDir => Path.Combine(DataDir, "wallpapers");
     internal static string DefaultPortsDir => Path.Combine(DataDir, "ports");
     internal static string SettingsFile => Path.Combine(DataDir, "settings.json");
     internal static string DashboardCacheFile => Path.Combine(CacheDir, "dashboard.json");

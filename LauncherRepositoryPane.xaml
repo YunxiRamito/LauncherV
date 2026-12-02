@@ -3,27 +3,22 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     IsTabStop="False" Loaded="Pane_Loaded" Unloaded="Pane_Unloaded">
     <UserControl.Resources>
-        <SolidColorBrush x:Key="RepositoryCardBrush" Color="#FFFFFBFD" />
-        <SolidColorBrush x:Key="RepositoryLineBrush" Color="#FFE9D8E0" />
-        <SolidColorBrush x:Key="RepositoryTitleBrush" Color="#FF302631" />
-        <SolidColorBrush x:Key="RepositoryTextBrush" Color="#FF40353B" />
-        <SolidColorBrush x:Key="RepositoryMutedBrush" Color="#FF806D77" />
-        <SolidColorBrush x:Key="RepositoryAccentBrush" Color="#FF9E2858" />
-        <SolidColorBrush x:Key="RepositoryAccentSoftBrush" Color="#FFFFE4EC" />
-        <SolidColorBrush x:Key="RepositoryOnAccentSoftBrush" Color="#FF7E2448" />
+        <!-- 默认全透明：真实颜色由 SettingsPane 传入的调色板写在元素上。
+             这里不写死浅色色值，暗色主题下不会出现白卡。 -->
+        <SolidColorBrush x:Key="RepositoryCardBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="RepositoryLineBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="RepositoryTitleBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="RepositoryTextBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="RepositoryMutedBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="RepositoryAccentBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="RepositoryAccentSoftBrush" Color="Transparent" />
+        <SolidColorBrush x:Key="RepositoryOnAccentSoftBrush" Color="Transparent" />
         <Style x:Key="RepositoryCardStyle" TargetType="Border">
             <Setter Property="Padding" Value="13,11" />
             <Setter Property="BorderThickness" Value="1" />
             <Setter Property="BorderBrush" Value="{StaticResource RepositoryLineBrush}" />
             <Setter Property="Background" Value="{StaticResource RepositoryCardBrush}" />
             <Setter Property="CornerRadius" Value="7" />
-        </Style>
-        <Style x:Key="RepositoryIconButtonStyle" TargetType="Button">
-            <Setter Property="Width" Value="34" />
-            <Setter Property="Height" Value="34" />
-            <Setter Property="Padding" Value="0" />
-            <Setter Property="BorderThickness" Value="0" />
-            <Setter Property="CornerRadius" Value="5" />
         </Style>
         <Style x:Key="SavesActionButtonStyle" TargetType="Button">
             <Setter Property="MinHeight" Value="34" />
@@ -111,36 +106,6 @@
                             <TextBlock x:Name="LocalRepositoryEmptyBody" FontSize="11" Foreground="{StaticResource RepositoryMutedBrush}"
                                        TextWrapping="Wrap" />
                         </StackPanel>
-                    </Grid>
-                </Border>
-                <Border x:Name="LocalActionsPreviewCard" Padding="11,9" Background="{StaticResource RepositoryCardBrush}"
-                        BorderBrush="{StaticResource RepositoryLineBrush}" BorderThickness="1" CornerRadius="6">
-                    <Grid ColumnSpacing="10">
-                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                        <StackPanel Spacing="3" VerticalAlignment="Center">
-                            <TextBlock x:Name="LocalActionsPreviewTitle" FontSize="11" FontWeight="SemiBold"
-                                       Foreground="{StaticResource RepositoryTextBrush}" TextWrapping="Wrap" />
-                            <TextBlock x:Name="LocalActionsPreviewBody" FontSize="10" Foreground="{StaticResource RepositoryMutedBrush}"
-                                       TextWrapping="Wrap" />
-                        </StackPanel>
-                        <Button x:Name="LocalActionsPreviewUpdateButton" Grid.Column="1" MinHeight="34" Padding="11,5"
-                                CornerRadius="5" BorderThickness="0" Background="{StaticResource RepositoryAccentSoftBrush}"
-                                Foreground="{StaticResource RepositoryOnAccentSoftBrush}" Click="LocalPreviewAction_Click"
-                                AutomationProperties.AutomationId="LocalRepositoryUpdatePreviewButton" />
-                        <Button x:Name="LocalActionsPreviewMoreButton" Grid.Column="2" Style="{StaticResource RepositoryIconButtonStyle}"
-                                Background="{StaticResource RepositoryAccentSoftBrush}" Foreground="{StaticResource RepositoryOnAccentSoftBrush}"
-                                AutomationProperties.AutomationId="LocalRepositoryActionsPreviewButton"
-                                AutomationProperties.Name="本地仓库操作菜单预览">
-                            <FontIcon Glyph="&#xE712;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" />
-                            <Button.Flyout>
-                                <MenuFlyout x:Name="LocalActionsPreviewMenu">
-                                    <MenuFlyoutItem x:Name="LocalPreviewMoveUpItem" AutomationProperties.AutomationId="LocalPreviewMoveUpItem" Click="LocalPreviewAction_Click" />
-                                    <MenuFlyoutItem x:Name="LocalPreviewMoveDownItem" AutomationProperties.AutomationId="LocalPreviewMoveDownItem" Click="LocalPreviewAction_Click" />
-                                    <MenuFlyoutSeparator />
-                                    <MenuFlyoutItem x:Name="LocalPreviewUninstallItem" AutomationProperties.AutomationId="LocalPreviewUninstallItem" Click="LocalPreviewAction_Click" />
-                                </MenuFlyout>
-                            </Button.Flyout>
-                        </Button>
                     </Grid>
                 </Border>
                 <Border x:Name="ActionNotice" Padding="10,8" Background="{StaticResource RepositoryAccentSoftBrush}"

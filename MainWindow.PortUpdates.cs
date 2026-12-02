@@ -32,7 +32,6 @@ public sealed partial class MainWindow
         PreferencesPane.PortAutoCheckChanged += PortAutoCheckChanged;
         PreferencesPane.PortAutoApplyChanged += PortAutoApplyChanged;
         PreferencesPane.PortIntervalChanged += PortIntervalChanged;
-        PreferencesPane.WallpaperThemeChanged += WallpaperThemeChanged;
 
         RefreshPortUpdatePanel();
         ArmPortUpdateTimer();
@@ -243,8 +242,6 @@ public sealed partial class MainWindow
         LauncherRuntime.Save();
         ArmPortUpdateTimer();
     }
-
-    private void WallpaperThemeChanged(bool enabled) => _ = RefreshWallpaperThemeAsync(force: enabled);
 
     private void LogPortUpdate(string message) => Engine.LauncherLog.Write("updates", message);
 
