@@ -16,13 +16,14 @@ public sealed partial class MainWindow
     private static readonly (string Id, string Glyph, string Group)[] SettingsRailPages =
     [
         ("general", "\uE9E9", ""),
+        ("personalization", "\uE790", ""),
         ("account", "\uE77B", ""),
         ("connection", "\uE839", ""),
         ("gameDirectory", "\uE8B7", "settingsGroupGame"),
         ("launchParams", "\uE9D9", "settingsGroupGame"),
         ("savesSection", "\uE74E", "settingsGroupGame"),
         ("precompile", "\uE945", "settingsGroupGame"),
-        ("personalization", "\uE790", "settingsGroupLook"),
+        ("updates", "\uE895", "settingsGroupDeploy"),
         ("about", "\uE946", "settingsGroupLook")
     ];
 

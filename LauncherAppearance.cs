@@ -23,7 +23,7 @@ internal sealed record LauncherAppearanceSettings(AppearanceTheme Theme, Appeara
 {
     internal const int MinimumUiScale = 75;
     internal const int MaximumUiScale = 125;
-    internal static readonly string[] DefaultPinnedSettingsPages = ["general", "account", "connection", "updates", "personalization", "about"];
+    internal static readonly string[] DefaultPinnedSettingsPages = ["general", "personalization", "account", "connection", "updates", "about"];
 
     /// <summary>
     /// Canonical order of the first-level settings pages: basics / game / deploy / look.
@@ -33,10 +33,9 @@ internal sealed record LauncherAppearanceSettings(AppearanceTheme Theme, Appeara
     /// </summary>
     internal static readonly string[] SettingsRailPageOrder =
     [
-        "general", "account", "connection",
+        "general", "personalization", "account", "connection",
         "gameDirectory", "launchParams", "savesSection", "precompile",
-        "updates",
-        "personalization", "about",
+        "updates", "about",
     ];
     internal static LauncherAppearanceSettings Defaults { get; } = new(AppearanceTheme.Light,
         OperatingSystem.IsWindowsVersionAtLeast(10, 0, 22000) ? AppearanceWindowStyle.Windows11 : AppearanceWindowStyle.Windows10,
@@ -345,3 +344,4 @@ internal readonly record struct LauncherPalette(Color Background, Color Surface,
         return 0.2126 * Linear(color.R) + 0.7152 * Linear(color.G) + 0.0722 * Linear(color.B);
     }
 }
+

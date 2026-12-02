@@ -83,21 +83,16 @@ public sealed partial class SettingsPane : UserControl
         // basics / game / look, and matches LauncherAppearanceSettings.SettingsRailPageOrder
         // so the Up/Down and Tab order never disagrees with what the user sees.
         // 「仓库」分类已移除（仓库选择由主页的仓库按钮负责）；「更新」保留，排在「关于」上方。
-        _categories = [GeneralButton, AccountButton, ConnectionButton,
-            GameDirectoryButton, LaunchParamsButton, SavesButton, PrecompileButton, UpdatesButton,
-            PersonalizationButton, AboutButton];
-        _categoryMarkers = [GeneralMarker, AccountMarker, ConnectionMarker,
-            GameDirectoryMarker, LaunchParamsMarker, SavesMarker, PrecompileMarker, UpdatesMarker,
-            PersonalizationMarker, AboutMarker];
-        _categoryIcons = [GeneralIcon, AccountIcon, ConnectionIcon,
-            GameDirectoryIcon, LaunchParamsIcon, SavesIcon, PrecompileIcon, UpdatesIcon,
-            PersonalizationIcon, AboutIcon];
-        _categoryTexts = [GeneralText, AccountText, ConnectionText,
-            GameDirectoryText, LaunchParamsText, SavesText, PrecompileText, UpdatesText,
-            PersonalizationText, AboutText];
-        _categoryChevrons = [GeneralChevron, AccountChevron, ConnectionChevron,
-            GameDirectoryChevron, LaunchParamsChevron, SavesChevron, PrecompileChevron, UpdatesChevron,
-            PersonalizationChevron, AboutChevron];
+        _categories = [GeneralButton, PersonalizationButton, AccountButton, ConnectionButton,
+            GameDirectoryButton, LaunchParamsButton, SavesButton, PrecompileButton, UpdatesButton, AboutButton];
+        _categoryMarkers = [GeneralMarker, PersonalizationMarker, AccountMarker, ConnectionMarker,
+            GameDirectoryMarker, LaunchParamsMarker, SavesMarker, PrecompileMarker, UpdatesMarker, AboutMarker];
+        _categoryIcons = [GeneralIcon, PersonalizationIcon, AccountIcon, ConnectionIcon,
+            GameDirectoryIcon, LaunchParamsIcon, SavesIcon, PrecompileIcon, UpdatesIcon, AboutIcon];
+        _categoryTexts = [GeneralText, PersonalizationText, AccountText, ConnectionText,
+            GameDirectoryText, LaunchParamsText, SavesText, PrecompileText, UpdatesText, AboutText];
+        _categoryChevrons = [GeneralChevron, PersonalizationChevron, AccountChevron, ConnectionChevron,
+            GameDirectoryChevron, LaunchParamsChevron, SavesChevron, PrecompileChevron, UpdatesChevron, AboutChevron];
         foreach (var button in _categories)
             _focusFrost.Attach(button);
         _focusFrost.Attach(BackButton);
@@ -651,10 +646,9 @@ public sealed partial class SettingsPane : UserControl
         }
     }
 
-    private CheckBox[] SettingsRailPageCheckBoxes() => [RailGeneralCheckBox, RailAccountCheckBox, RailConnectionCheckBox,
-        RailGameDirectoryCheckBox, RailLaunchParamsCheckBox, RailSavesCheckBox,
-        RailPrecompileCheckBox, RailUpdatesCheckBox,
-        RailPersonalizationCheckBox, RailAboutCheckBox];
+    private CheckBox[] SettingsRailPageCheckBoxes() => [RailGeneralCheckBox, RailPersonalizationCheckBox, RailAccountCheckBox,
+        RailConnectionCheckBox, RailGameDirectoryCheckBox, RailLaunchParamsCheckBox, RailSavesCheckBox,
+        RailPrecompileCheckBox, RailUpdatesCheckBox, RailAboutCheckBox];
 
     private void SettingsRailToggle_Toggled(object sender, RoutedEventArgs args)
     {
