@@ -230,6 +230,8 @@ public sealed partial class LauncherRepositoryPane : UserControl
         DemoBannerTitle.Foreground = onAccentSoft;
         DemoBannerBody.Foreground = onAccentSoft;
         DemoBannerIcon.Foreground = onAccentSoft;
+        LocalRepositoryCard.Background = card;
+        LocalRepositoryCard.BorderBrush = line;
         LocalRepositoryHeading.Foreground = text;
         LocalRepositoryCount.Foreground = onAccentSoft;
         LocalRepositoryCountBadge.Background = accentSoft;
@@ -240,7 +242,12 @@ public sealed partial class LauncherRepositoryPane : UserControl
         LocalActionsPreviewCard.BorderBrush = line;
         LocalActionsPreviewTitle.Foreground = text;
         LocalActionsPreviewBody.Foreground = muted;
-        foreach (var button in new[] { LocalActionsPreviewUpdateButton, LocalActionsPreviewMoreButton, SavesBrowseButton })
+        foreach (var button in new[]
+                 {
+                     LocalActionsPreviewUpdateButton, LocalActionsPreviewMoreButton,
+                     SavesBrowseButton, SavesBackupButton, SavesRefreshButton,
+                     SavesImportButton, SavesExportButton, SavesRestoreButton,
+                 })
         {
             button.Background = accentSoft;
             button.Foreground = onAccentSoft;
