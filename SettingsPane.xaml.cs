@@ -83,15 +83,15 @@ public sealed partial class SettingsPane : UserControl
         // basics / game / look, and matches LauncherAppearanceSettings.SettingsRailPageOrder
         // so the Up/Down and Tab order never disagrees with what the user sees.
         // 「仓库」分类已移除（仓库选择由主页的仓库按钮负责）；「更新」保留，排在「关于」上方。
-        _categories = [GeneralButton, PersonalizationButton, AccountButton, ConnectionButton,
+        _categories = [GeneralButton, AccountButton, PersonalizationButton, ConnectionButton,
             GameDirectoryButton, LaunchParamsButton, SavesButton, PrecompileButton, UpdatesButton, AboutButton];
-        _categoryMarkers = [GeneralMarker, PersonalizationMarker, AccountMarker, ConnectionMarker,
+        _categoryMarkers = [GeneralMarker, AccountMarker, PersonalizationMarker, ConnectionMarker,
             GameDirectoryMarker, LaunchParamsMarker, SavesMarker, PrecompileMarker, UpdatesMarker, AboutMarker];
-        _categoryIcons = [GeneralIcon, PersonalizationIcon, AccountIcon, ConnectionIcon,
+        _categoryIcons = [GeneralIcon, AccountIcon, PersonalizationIcon, ConnectionIcon,
             GameDirectoryIcon, LaunchParamsIcon, SavesIcon, PrecompileIcon, UpdatesIcon, AboutIcon];
-        _categoryTexts = [GeneralText, PersonalizationText, AccountText, ConnectionText,
+        _categoryTexts = [GeneralText, AccountText, PersonalizationText, ConnectionText,
             GameDirectoryText, LaunchParamsText, SavesText, PrecompileText, UpdatesText, AboutText];
-        _categoryChevrons = [GeneralChevron, PersonalizationChevron, AccountChevron, ConnectionChevron,
+        _categoryChevrons = [GeneralChevron, AccountChevron, PersonalizationChevron, ConnectionChevron,
             GameDirectoryChevron, LaunchParamsChevron, SavesChevron, PrecompileChevron, UpdatesChevron, AboutChevron];
         foreach (var button in _categories)
             _focusFrost.Attach(button);
@@ -513,7 +513,7 @@ public sealed partial class SettingsPane : UserControl
         RepositorySettingsControl.ApplyLocalization(_text);
         CategoryGroupBasics.Text = _text("settingsGroupBasics");
         CategoryGroupGame.Text = _text("settingsGroupGame");
-        CategoryGroupLook.Text = _text("settingsGroupLook");
+        CategoryGroupDeploy.Text = _text("settingsGroupLauncher");
         for (var i = 0; i < _categories.Length; i++)
         {
             var label = _text((string)_categories[i].Tag);
@@ -646,7 +646,7 @@ public sealed partial class SettingsPane : UserControl
         }
     }
 
-    private CheckBox[] SettingsRailPageCheckBoxes() => [RailGeneralCheckBox, RailPersonalizationCheckBox, RailAccountCheckBox,
+    private CheckBox[] SettingsRailPageCheckBoxes() => [RailGeneralCheckBox, RailAccountCheckBox, RailPersonalizationCheckBox,
         RailConnectionCheckBox, RailGameDirectoryCheckBox, RailLaunchParamsCheckBox, RailSavesCheckBox,
         RailPrecompileCheckBox, RailUpdatesCheckBox, RailAboutCheckBox];
 

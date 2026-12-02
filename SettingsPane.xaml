@@ -179,14 +179,14 @@
                                             <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
                                             <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
                                             <CheckBox x:Name="RailGeneralCheckBox" Grid.Row="0" Grid.Column="0" Tag="general" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
-                                            <CheckBox x:Name="RailAccountCheckBox" Grid.Row="1" Grid.Column="0" Tag="account" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
+                                            <CheckBox x:Name="RailAccountCheckBox" Grid.Row="0" Grid.Column="1" Tag="account" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
                                             <CheckBox x:Name="RailConnectionCheckBox" Grid.Row="1" Grid.Column="1" Tag="connection" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
                                             <CheckBox x:Name="RailGameDirectoryCheckBox" Grid.Row="2" Grid.Column="0" Tag="gameDirectory" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
                                             <CheckBox x:Name="RailLaunchParamsCheckBox" Grid.Row="2" Grid.Column="1" Tag="launchParams" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
                                             <CheckBox x:Name="RailSavesCheckBox" Grid.Row="3" Grid.Column="0" Tag="savesSection" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
                                             <CheckBox x:Name="RailPrecompileCheckBox" Grid.Row="3" Grid.Column="1" Tag="precompile" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
                                             <CheckBox x:Name="RailUpdatesCheckBox" Grid.Row="4" Grid.Column="0" Tag="updates" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
-                                            <CheckBox x:Name="RailPersonalizationCheckBox" Grid.Row="0" Grid.Column="1" Tag="personalization" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
+                                            <CheckBox x:Name="RailPersonalizationCheckBox" Grid.Row="1" Grid.Column="0" Tag="personalization" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
                                             <CheckBox x:Name="RailAboutCheckBox" Grid.Row="4" Grid.Column="1" Tag="about" Checked="SettingsRailPage_Changed" Unchecked="SettingsRailPage_Changed" />
                                         </Grid>
                                     </StackPanel>
@@ -629,15 +629,6 @@
                                     <FontIcon x:Name="GeneralChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Opacity="0.45"/>
                                 </Grid>
                             </Button>
-                            <Button x:Name="PersonalizationButton" Tag="personalization" Click="CategoryButton_Click" AutomationProperties.Name="个性化" AutomationProperties.AutomationId="SettingsPersonalizationButton" Style="{StaticResource CategoryButtonStyle}">
-                                <Grid ColumnSpacing="9">
-                                    <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-                                    <Border x:Name="PersonalizationMarker" Grid.Column="0" Width="3" Height="16" VerticalAlignment="Center" Background="{StaticResource CategoryMarkerBrush}" Opacity="0" CornerRadius="2"/>
-                                    <FontIcon x:Name="PersonalizationIcon" Grid.Column="1" Glyph="&#xE790;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" HorizontalAlignment="Center"/>
-                                    <TextBlock x:Name="PersonalizationText" Grid.Column="2" Text="个性化" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                                    <FontIcon x:Name="PersonalizationChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Opacity="0.45"/>
-                                </Grid>
-                            </Button>
                             <Button x:Name="AccountButton" Tag="account" Click="CategoryButton_Click" AutomationProperties.Name="账号" AutomationProperties.AutomationId="SettingsAccountButton" Style="{StaticResource CategoryButtonStyle}">
                                 <Grid ColumnSpacing="9">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -645,6 +636,15 @@
                                     <FontIcon x:Name="AccountIcon" Grid.Column="1" Glyph="&#xE77B;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" HorizontalAlignment="Center"/>
                                     <TextBlock x:Name="AccountText" Grid.Column="2" Text="账号" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                                     <FontIcon x:Name="AccountChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Opacity="0.45"/>
+                                </Grid>
+                            </Button>
+                            <Button x:Name="PersonalizationButton" Tag="personalization" Click="CategoryButton_Click" AutomationProperties.Name="个性化" AutomationProperties.AutomationId="SettingsPersonalizationButton" Style="{StaticResource CategoryButtonStyle}">
+                                <Grid ColumnSpacing="9">
+                                    <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                                    <Border x:Name="PersonalizationMarker" Grid.Column="0" Width="3" Height="16" VerticalAlignment="Center" Background="{StaticResource CategoryMarkerBrush}" Opacity="0" CornerRadius="2"/>
+                                    <FontIcon x:Name="PersonalizationIcon" Grid.Column="1" Glyph="&#xE790;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="14" HorizontalAlignment="Center"/>
+                                    <TextBlock x:Name="PersonalizationText" Grid.Column="2" Text="个性化" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    <FontIcon x:Name="PersonalizationChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Opacity="0.45"/>
                                 </Grid>
                             </Button>
                             <Button x:Name="ConnectionButton" Tag="connection" Click="CategoryButton_Click" AutomationProperties.Name="连接" AutomationProperties.AutomationId="SettingsConnectionButton" Style="{StaticResource CategoryButtonStyle}">
@@ -703,7 +703,6 @@
                                     <FontIcon x:Name="UpdatesChevron" Grid.Column="3" Glyph="&#xE76C;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" FontSize="10" Opacity="0.45"/>
                                 </Grid>
                             </Button>
-                            <TextBlock x:Name="CategoryGroupLook" Style="{StaticResource CategoryGroupStyle}" />
                             <Button x:Name="AboutButton" Tag="about" Click="CategoryButton_Click" AutomationProperties.Name="关于" AutomationProperties.AutomationId="SettingsAboutButton" Style="{StaticResource CategoryButtonStyle}">
                                 <Grid ColumnSpacing="9">
                                     <Grid.ColumnDefinitions><ColumnDefinition Width="3"/><ColumnDefinition Width="18"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -725,4 +724,5 @@
         </Border>
     </Grid>
 </UserControl>
+
 

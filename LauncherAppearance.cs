@@ -23,7 +23,7 @@ internal sealed record LauncherAppearanceSettings(AppearanceTheme Theme, Appeara
 {
     internal const int MinimumUiScale = 75;
     internal const int MaximumUiScale = 125;
-    internal static readonly string[] DefaultPinnedSettingsPages = ["general", "personalization", "account", "connection", "updates", "about"];
+    internal static readonly string[] DefaultPinnedSettingsPages = ["general", "account", "personalization", "connection", "updates", "about"];
 
     /// <summary>
     /// Canonical order of the first-level settings pages: basics / game / deploy / look.
@@ -33,7 +33,7 @@ internal sealed record LauncherAppearanceSettings(AppearanceTheme Theme, Appeara
     /// </summary>
     internal static readonly string[] SettingsRailPageOrder =
     [
-        "general", "personalization", "account", "connection",
+        "general", "account", "personalization", "connection",
         "gameDirectory", "launchParams", "savesSection", "precompile",
         "updates", "about",
     ];
@@ -344,4 +344,5 @@ internal readonly record struct LauncherPalette(Color Background, Color Surface,
         return 0.2126 * Linear(color.R) + 0.7152 * Linear(color.G) + 0.0722 * Linear(color.B);
     }
 }
+
 
