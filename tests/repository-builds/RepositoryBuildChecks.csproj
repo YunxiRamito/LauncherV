@@ -13,6 +13,8 @@
     <Compile Include="LauncherLogShim.cs" />
     <Compile Include="../../src/Engine/LauncherRepositories.cs" Link="LauncherRepositories.cs" />
     <Compile Include="../../src/Engine/LauncherLocalRepository.cs" Link="LauncherLocalRepository.cs" />
+    <Compile Include="../../src/Engine/LauncherLaunchRequirements.cs" Link="LauncherLaunchRequirements.cs" />
+    <Compile Include="../../src/Engine/LauncherIntegrity.cs" Link="LauncherIntegrity.cs" />
     <Compile Include="../../src/Engine/LauncherGpuInventory.cs" Link="LauncherGpuInventory.cs" />
     <Compile Include="../../src/Engine/LauncherContractPlans.cs" Link="LauncherContractPlans.cs" />
     <Compile Include="../../src/Engine/LauncherBlake3.cs" Link="LauncherBlake3.cs" />

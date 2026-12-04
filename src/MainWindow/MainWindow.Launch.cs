@@ -434,9 +434,40 @@ public sealed partial class MainWindow
             if (installed is null)
                 return;
 
+            // 启动前把环境问题说清楚：路径为空时端口往往只报一句 "no paths given" 或
+            // 直接一闪而过；缓存目录不可写时则只留下一个 Access denied。两者都在这里拦住。
+            string gameExe = LauncherRuntime.GameExePath();
+            string cacheDir = LauncherPrecompile.PortCacheDir(settings, repo);
+            job.Log(LauncherPreflight.DescribeEnvironment());
+            if (LauncherPreflight.StartupWarning() is { } integrityWarning)
+                job.Log(integrityWarning, "warn");
+
+            RepositoryVersion? preflightVersion = VersionFor(repo, installed.Version);
+            GamePathRequirement gamePath = LauncherPreflight.Analyze(preflightVersion, settings.Params.ExtraArgs);
+            bool versionContractUnavailable = preflightVersion is null
+                                              || preflightVersion.Launch.Executable.Length == 0;
+            if (versionContractUnavailable && adapter is not null)
+                gamePath = LauncherPreflight.Analyze(adapter.Launch, settings.Params.ExtraArgs);
+
+            if (!LauncherPreflight.CheckGamePath(settings, gamePath, gameExe, out string gamePathError))
+            {
+                job.Log(gamePathError, "error");
+                await FailAsync(_text.Get("launchFailedTitle"), gamePathError).ConfigureAwait(true);
+                return;
+            }
+
+            if (!LauncherPreflight.EnsureCacheWritable(cacheDir, out string cacheError))
+            {
+                job.Log(cacheError, "error");
+                await FailAsync(_text.Get("launchFailedTitle"),
+                    LauncherPreflight.CacheFailureHint(cacheError)).ConfigureAwait(true);
+                return;
+            }
+
             if (needsCompile)
             {
-                if (!await CompileShadersAsync(job, adapter, settings, installed, token).ConfigureAwait(true))
+                PrecompileOutcome precompile = await CompileShadersAsync(job, adapter, settings, installed, token).ConfigureAwait(true);
+                if (precompile is PrecompileOutcome.Failed or PrecompileOutcome.Cancelled)
                     return;
 
                 // 按钮写着「编译着色器」就只编译：不启动游戏，也不弹窗。
@@ -447,7 +478,11 @@ public sealed partial class MainWindow
                 {
                     job.Finish(LauncherJobState.Done);
                     await ReturnFromLaunchLoadingAsync().ConfigureAwait(true);
-                    SetLaunchHint(_text.Get("launchShadersReady"));
+                    SetLaunchHint(precompile == PrecompileOutcome.Completed
+                        ? _text.Get("launchShadersReady")
+                        : precompile == PrecompileOutcome.SkippedNoGamePath
+                            ? _text.Get("gameDirStatusUnset")
+                            : null);
                     UpdateLaunchAvailability();
                     return;
                 }
@@ -492,8 +527,6 @@ public sealed partial class MainWindow
                 LauncherRuntime.Save();
             }
 
-            string gameExe = LauncherRuntime.GameExePath();
-            string cacheDir = LauncherPrecompile.PortCacheDir(settings, repo);
             // 启动契约：version.json 的 launch 优先，缺失字段再回落适配器；设置页的启动参数同步合并进去。
             LaunchPlan? plan = null;
             string contractError = string.Empty;
@@ -748,11 +781,20 @@ public sealed partial class MainWindow
         _ => result.Message.Length > 0 ? result.Message : _text.Get("launchNoDeploySource"),
     };
 
+    private enum PrecompileOutcome
+    {
+        Completed,
+        SkippedNoGamePath,
+        SkippedNoContract,
+        Failed,
+        Cancelled,
+    }
+
     /// <summary>
     /// 着色器段：进度来自预编译进程的控制台回执（文件 12 / 345 这类计数），
     /// 汇总到按钮进度的 30–95 之间。
     /// </summary>
-    private async Task<bool> CompileShadersAsync(LauncherJob job, LauncherAdapter? adapter, LauncherSettings settings,
+    private async Task<PrecompileOutcome> CompileShadersAsync(LauncherJob job, LauncherAdapter? adapter, LauncherSettings settings,
         InstalledPort installed, CancellationToken token)
     {
         string repo = installed.Repo;
@@ -766,7 +808,7 @@ public sealed partial class MainWindow
         {
             job.Log("未设置游戏目录，跳过着色器预热（在「设置 → 游戏目录」里指定后会自动补上）", "warn");
             UpdateStageCaption("未设置游戏目录，跳过着色器预热");
-            return true;
+            return PrecompileOutcome.SkippedNoGamePath;
         }
 
         // 先用 version.json 的 shaderCache.precompile 契约；没有才回落到适配器。
@@ -801,14 +843,14 @@ public sealed partial class MainWindow
                     LauncherRuntime.Save();
                     job.Log($"该版本声明不支持着色器缓存，已记为「无需预热」，后续启动直接进游戏");
                 }
-                return true;
+                return PrecompileOutcome.SkippedNoContract;
             }
 
             var support = LauncherPrecompile.Support(adapter);
             if (!support.Supported)
             {
                 job.Log(support.Reason + "（本次跳过着色器预热）", "warn");
-                return true;
+                return PrecompileOutcome.SkippedNoContract;
             }
         }
 
@@ -863,9 +905,9 @@ public sealed partial class MainWindow
         {
             // 用户按 Esc 取消不是失败：不弹错误框，状态交给流程的 finally 收尾。
             if (token.IsCancellationRequested)
-                return false;
+                return PrecompileOutcome.Cancelled;
             await FailAsync(_text.Get("launchFailedTitle"), error).ConfigureAwait(true);
-            return false;
+            return PrecompileOutcome.Failed;
         }
 
         settings.MarkShaderCompiled(repo, installed.Version);
@@ -893,7 +935,7 @@ public sealed partial class MainWindow
         }
         LauncherRuntime.Save();
         WriteWarmupMarker(installed);
-        return true;
+        return PrecompileOutcome.Completed;
     }
 
     /// <summary>

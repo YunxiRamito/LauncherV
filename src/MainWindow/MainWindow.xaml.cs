@@ -50,6 +50,8 @@ public sealed partial class MainWindow : Window
         ConfigureNativeTitleBar();
         ConfigureSpatialNavigation();
         InitializeLabels();
+        if (LauncherPreflight.StartupWarning() is { } integrityWarning)
+            SetLaunchHint(integrityWarning);
         RepositoryPicker.AttachPanel(RepositoryPickerPanel);
         RepositoryPicker.OpenRequested += (_, _) => RepositoryPickerPanel.Show(SelectedRepository);
         // 面板里的进入/返回走主题音效，和键盘导航保持一致。

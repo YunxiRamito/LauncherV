@@ -327,6 +327,7 @@ internal static class LauncherVersionContract
         string cacheDir = ResolveShaderCacheDir(version, context, settings);
         ApplyShaderCacheEnvironment(version, env, cacheDir, exe);
 
+        GamePathRequirement gamePath = LauncherLaunchRequirements.Analyze(version, extras?.Args);
         return new LaunchPlan
         {
             Exe = exe,
@@ -334,6 +335,8 @@ internal static class LauncherVersionContract
             Workdir = workdir,
             Env = env,
             Notes = notes,
+            RequiresGamePath = gamePath != GamePathRequirement.None,
+            RequiresGameExe = gamePath == GamePathRequirement.Executable,
         };
     }
 

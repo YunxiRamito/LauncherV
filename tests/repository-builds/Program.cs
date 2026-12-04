@@ -49,6 +49,25 @@ Check(!localLaunch.UseShellExecute && localLaunch.FileName == localExePath && lo
 Check(localLaunch.Arguments.Length == 0 && localLaunch.ArgumentList.SequenceEqual(localArgs),
     "local launch passes argv without constructing a command string");
 
+// 启动前诊断必须是纯判定：占位符决定是否需要游戏路径，RID 决定完整性级别。
+Check(LauncherLaunchRequirements.FromTemplates(["--console", "{gameExe}", "--res", "1440"])
+      == GamePathRequirement.Executable,
+    "launch templates containing {gameExe} require an executable game path");
+Check(LauncherLaunchRequirements.FromTemplates(["--data-dir", "{gameDir}"])
+      == GamePathRequirement.Directory,
+    "launch templates containing only {gameDir} require a directory game path");
+Check(LauncherLaunchRequirements.FromTemplates(["--console", "{installDir}"])
+      == GamePathRequirement.None,
+    "unrelated launch templates do not require a game path");
+Check(LauncherLaunchRequirements.FromTemplates(["{GameExe}", "{gameDIR}"])
+      == GamePathRequirement.Executable,
+    "game path placeholders are matched case-insensitively and executable wins over directory");
+Check(LauncherIntegrity.LevelFromRid(0x1000) == WindowsIntegrityLevel.Low
+      && LauncherIntegrity.LevelFromRid(0x2000) == WindowsIntegrityLevel.Medium
+      && LauncherIntegrity.LevelFromRid(0x3000) == WindowsIntegrityLevel.High
+      && LauncherIntegrity.IsLow(LauncherIntegrity.LevelFromRid(0x1000)),
+    "integrity RID maps to Low/Medium/High and Low is treated as confined");
+
 static string Sha256(byte[] data) => Convert.ToHexString(SHA256.HashData(data)).ToLowerInvariant();
 
 const string CatalogJson = """

@@ -56,6 +56,13 @@ internal static class LauncherLog
     private static bool _prepared;
     private static int _failures;
 
+    /// <summary>主日志不可写时的兜底文件；它不依赖 LauncherPaths.DataDir。</summary>
+    internal static string FallbackLogFile { get; } =
+        Path.Combine(Path.GetTempPath(), "LauncherVI-fallback.log");
+
+    /// <summary>最近一次日志写入失败的原因；成功写入后清空。界面可用它提示用户。</summary>
+    internal static string? LastError { get; private set; }
+
     /// <summary>本次会话开始的时间；滚动时写进历史分段头，也给面板标「本次会话」。</summary>
     internal static DateTime SessionStartedAt { get; private set; } = DateTime.Now;
 
@@ -77,15 +84,36 @@ internal static class LauncherLog
                     RollCurrentToHistory(SessionStartedAt);
                 File.AppendAllText(LauncherPaths.LogFile, line, Utf8);
                 _failures = 0;
+                LastError = null;
             }
             catch (Exception error) when (error is IOException or UnauthorizedAccessException or NotSupportedException)
             {
                 // 日志永远不能把启动器拖下水。但一次 IOException 往往只是别人正握着文件
                 // （杀毒扫描、上一次进程还在收尾），立刻永久关掉会丢掉整个会话的诊断信息，
                 // 所以连续失败几次才放弃。
-                if (++_failures >= MaxConsecutiveFailures)
+                bool fallback = TryAppendFallback(line, out string fallbackError);
+                LastError = fallback
+                    ? $"主日志不可写（{error.Message}），已回退到 {FallbackLogFile}"
+                    : $"主日志不可写（{error.Message}），兜底日志也失败（{fallbackError}）";
+                if (!fallback && ++_failures >= MaxConsecutiveFailures)
                     _unavailable = true;
             }
+        }
+    }
+
+    private static bool TryAppendFallback(string line, out string error)
+    {
+        try
+        {
+            File.AppendAllText(FallbackLogFile, line, Utf8);
+            error = string.Empty;
+            return true;
+        }
+        catch (Exception fallbackError) when (fallbackError is IOException or UnauthorizedAccessException
+                                                or NotSupportedException or ArgumentException)
+        {
+            error = fallbackError.Message;
+            return false;
         }
     }
 

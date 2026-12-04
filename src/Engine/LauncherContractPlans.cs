@@ -9,6 +9,10 @@ internal sealed class LaunchPlan
     internal Dictionary<string, string> Context { get; init; } = new(StringComparer.Ordinal);
     internal List<string> Notes { get; init; } = [];
     internal string Workdir { get; init; } = string.Empty;
+    /// <summary>该启动契约是否读取 {gameDir}/{gameExe}；用于启动前的路径预检。</summary>
+    internal bool RequiresGamePath { get; init; }
+    /// <summary>是否具体需要游戏可执行文件（只引用 {gameDir} 时为 false）。</summary>
+    internal bool RequiresGameExe { get; init; }
 }
 
 /// <summary>一次预编译要跑的东西：入口、参数、环境、工作目录与缓存目录。</summary>

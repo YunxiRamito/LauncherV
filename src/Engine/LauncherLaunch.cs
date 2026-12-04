@@ -564,6 +564,7 @@ internal static class LauncherLaunch
         }
 
         string exe = ResolvePortExe(adapter, installed);
+        GamePathRequirement gamePath = LauncherPreflight.Analyze(launch, settings.Params.ExtraArgs);
         return new LaunchPlan
         {
             Exe = exe,
@@ -572,6 +573,8 @@ internal static class LauncherLaunch
             Context = context,
             Notes = notes,
             Workdir = exe.Length > 0 ? Path.GetDirectoryName(exe) ?? installed.PortDir : installed.PortDir,
+            RequiresGamePath = gamePath != GamePathRequirement.None,
+            RequiresGameExe = gamePath == GamePathRequirement.Executable,
         };
     }
 

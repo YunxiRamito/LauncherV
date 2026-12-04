@@ -45,6 +45,9 @@ public partial class App : Application
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
         Engine.LauncherRuntime.Start();
+        Engine.LauncherLog.Write("startup", Engine.LauncherPreflight.DescribeEnvironment());
+        if (Engine.LauncherLog.LastError is { } logError)
+            Engine.LauncherLog.Write("startup", logError);
         bool isProtocol = LauncherProtocol.TryGetActivation(args.Arguments, Environment.GetCommandLineArgs(), out var activation);
         // 互斥体在每次启动时都要争取，不能只在带协议参数时争：窗口宿主必须是「持有互斥体
         // 的那个进程」，否则普通启动的实例不持有它，后到的 ramirinkovi://account 会误判
